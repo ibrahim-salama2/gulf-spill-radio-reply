@@ -200,16 +200,20 @@ function detail(id,audioUrl){let r=rows.find(x=>x.id==id);if(!r)return;let a=r.a
  <div class="kv"><b>Plan</b>${esc(a.plan||"—")}</div><div class="kv"><b>Trade-off</b>${esc(a.trade_off||"—")}</div>
  <div class="kv"><b>Evidence</b>${esc(a.evidence||"—")}</div>
  <div class="kv"><b>Hints · Attempts</b>${a.hints??0} hints · ${esc(JSON.stringify(a.attempts||{}))}</div></div>
- <p><b>Student report</b></p><pre>${esc(r.report||"(voice only — hear the recording below)")}</pre>
+ <p><b>Teacher rubric</b></p><p>☐ Accurate claim &nbsp; ☐ Relevant evidence (real quote) &nbsp; ☐ Explained reasoning</p><p><b>Review status</b></p><p>${esc(a.review_status||"Ready for teacher review")}</p>
+  ${a.cer?`<p><b>Claim</b></p><pre>${esc(a.cer.claim||"")}</pre><p><b>Evidence</b></p><pre>${esc(a.cer.evidence||"")}</pre><p><b>Reasoning</b></p><pre>${esc(a.cer.reasoning||"")}</pre>`:""}
+  ${a.revised_plan?`<p><b>Revised plan</b></p><pre>${esc(a.revised_plan)}</pre>`:""}
+  ${a.vocab_sentence?`<p><b>Vocabulary sentence</b></p><pre>${esc(a.vocab_sentence)}</pre>`:""}
+  <p><b>Student report</b></p><pre>${esc(r.report||"(voice only — hear the recording below)")}</pre>
  ${r.recording_path&&!audioUrl?`<button class="secondary" onclick="playRec('${r.id}')">▶️ Hear recording</button><br><br>`:""}
  ${audioUrl?`<audio controls autoplay src="${audioUrl}" style="width:100%"></audio><br><br>`:""}
  <details><summary><b>Mission log</b></summary><pre>${esc((a.log||[]).join("\n")||"—")}</pre></details><br>
  <button onclick="this.closest('.modal').remove()">Close</button></div>`;
  d.onclick=e=>{if(e.target==d)d.remove()};document.body.appendChild(d)}
 function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"'}
-function toCSV(list){let head=["student_name","story","class_code","mode","genre","xp","plan","evidence","trade_off","hints","attempts","report","recording_path","submitted_at"];
+function toCSV(list){let head=["student_name","story","class_code","mode","genre","xp","plan","evidence","trade_off","revised_plan","claim","evidence_text","reasoning","vocab_sentence","review_status","hints","attempts","report","recording_path","submitted_at"];
  let lines=[head.join(",")];
- for(let r of list){let a=r.answers||{};lines.push([r.student_name,storyTitle(storyOf(r)),r.class_code,r.mode,r.genre,r.xp,a.plan,a.evidence,a.trade_off,a.hints,JSON.stringify(a.attempts||{}),r.report,r.recording_path,r.created_at].map(csvCell).join(","))}
+ for(let r of list){let a=r.answers||{};lines.push([r.student_name,storyTitle(storyOf(r)),r.class_code,r.mode,r.genre,r.xp,a.plan,a.evidence,a.trade_off,a.revised_plan,a.cer&&a.cer.claim,a.cer&&a.cer.evidence,a.cer&&a.cer.reasoning,a.vocab_sentence,a.review_status,a.hints,JSON.stringify(a.attempts||{}),r.report,r.recording_path,r.created_at].map(csvCell).join(","))}
  return lines.join("\r\n")}
 function exportCSV(list){if(!list.length){toast("Nothing to export.");return false}
  let a=document.createElement("a");

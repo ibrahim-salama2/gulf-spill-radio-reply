@@ -4,7 +4,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#062033;color:#102a3a}
 header{position:sticky;top:0;z-index:20;background:#082f49;color:#fff;padding:9px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 header b{font-size:17px}.pill{background:#0e4a6e;border:1px solid #38bdf8;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700}
-button{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;background:#f97316;color:#fff;font-size:16px;min-height:48px}
+button{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;background:#9a3412;color:#fff;font-size:16px;min-height:48px}
 button.secondary{background:#e0f2fe;color:#075985}button.ghost{background:#fff;color:#075985;border:2px solid #bae6fd}button:disabled{opacity:.45;cursor:not-allowed}
 main{max-width:1220px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
 .card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 10px 30px #0006;margin-bottom:16px}
@@ -34,7 +34,7 @@ img.scene{width:100%;height:170px;object-fit:cover;object-position:center 38%;bo
 .frame{background:#f0fdf4;border:2px solid #86efac;border-radius:14px;padding:12px;margin:12px 0;font-weight:700}
 .lens{outline:4px solid #f97316!important;background:#ffedd5!important}
 .map{display:flex;flex-wrap:wrap;gap:6px}.map span{background:#f1f5f9;border-radius:999px;padding:5px 9px;font-size:13px;font-weight:700}.map span.on{background:#ffedd5;border:2px solid #f97316}.map span.done{background:#dcfce7}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs button{background:#e0f2fe;color:#075985}.tabs button.on{background:#f97316;color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs button{background:#e0f2fe;color:#075985}.tabs button.on{background:#9a3412;color:#fff}
 .flash{perspective:900px}.flash-inner{transition:transform .55s;transform-style:preserve-3d;position:relative;min-height:300px}
 .flash.flipped .flash-inner{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .face.front{background:linear-gradient(145deg,#075985,#0ea5e9);color:#fff}.face.back{background:#fffbeb;border:3px solid #f59e0b;transform:rotateY(180deg);align-items:flex-start;text-align:left;overflow:auto}
@@ -46,7 +46,20 @@ img.scene{width:100%;height:170px;object-fit:cover;object-position:center 38%;bo
 .modecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.modecards button{height:auto;text-align:left;background:#f0f9ff;color:#102a3a;border:3px solid #bae6fd}
 .modecards button.sel{border-color:#f97316;background:#fff7ed}
 @media(max-width:1024px){main{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}aside .card{margin:0}}
-@media(max-width:640px){main{padding:10px}h1{font-size:31px}.hero{height:290px}.card{padding:15px}.avatar{width:54px;height:54px}img.scene{height:125px}.excerpt{font-size:18px;line-height:1.7;padding:14px}header{gap:6px;padding:8px}header b{font-size:14px}.pill{font-size:11px;padding:4px 7px}header button,header select{padding:8px!important;font-size:13px;min-height:40px}.cert{padding:22px 12px}.cert .inner{padding:24px 14px}.cert .name{font-size:30px}.cert p{font-size:16px}}
+@media(max-width:640px){main{padding:10px}h1{font-size:31px}.hero{height:290px}.card{padding:15px}.avatar{width:54px;height:54px}img.scene{height:125px}.excerpt{font-size:18px;line-height:1.7;padding:14px}header{gap:4px;padding:6px 8px;flex-wrap:nowrap;overflow-x:auto}header b{font-size:13px;white-space:nowrap}#level,#power{display:none}.pill{font-size:11px;padding:4px 7px}header button,header select{padding:8px!important;font-size:13px;min-height:40px}.cert{padding:22px 12px}.cert .inner{padding:24px 14px}.cert .name{font-size:30px}.cert p{font-size:16px}}
+.card{animation:slideIn .45s ease both}@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.vocab:focus-visible,button:focus-visible{outline:4px solid #0284c7;outline-offset:2px}
+.scenebox{position:relative;height:190px;border-radius:16px;overflow:hidden;background:linear-gradient(#7dd3fc 0 38%,#0369a1 38% 100%);margin:12px 0}
+.oil{position:absolute;top:52%;left:4%;width:34%;height:44px;background:#111827;border-radius:50%;opacity:.88;transition:left 2.4s ease,width 2.4s ease}
+.scenebox.acted .oil{left:46%;width:30%}
+.birds{position:absolute;top:44%;right:7%;font-size:34px;transition:transform 1s}.barrier{position:absolute;top:58%;right:24%;font-size:30px;opacity:0;transition:opacity .6s}.boat{position:absolute;top:60%;right:4%;font-size:42px;opacity:0;transition:all 1.6s}
+.scenebox.acted-speed .oil{left:58%;width:36%}.scenebox.acted-speed .birds{transform:translateY(26px) rotate(-8deg)}
+.scenebox.acted-balanced .oil{left:34%;width:26%}.scenebox.acted-balanced .barrier{opacity:1}
+.scenebox.acted-wildlife .oil{left:22%;width:42%}.scenebox.acted-wildlife .boat{opacity:1;right:16%}
+.scene-result{font-weight:800;padding:12px;border-radius:12px;background:#fff7ed;border:2px solid #fdba74;margin:10px 0}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}.confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:fall 3.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+.cer label{font-weight:800;color:#075985}.reviewtag{display:inline-block;background:#fef3c7;border:2px solid #d97706;border-radius:999px;padding:5px 10px;font-weight:800}
 @page{size:A4 landscape;margin:0}
 @media print{body{background:#062033}header,aside,.noprint{display:none!important}main{display:block;padding:0;max-width:none}.card{box-shadow:none;padding:0}.cert{border-radius:0;min-height:100vh;display:flex;align-items:center;justify-content:center}}
 </style></head><body>
@@ -60,7 +73,7 @@ img.scene{width:100%;height:170px;object-fit:cover;object-position:center 38%;bo
 <div class="card"><h2 id="toolkitTitle">🧰 Response Toolkit</h2><div id="toolkit"></div><br><button class="secondary" onclick="usePower()">⚡ Use Evidence Lens</button></div>
 <div class="card"><h2>👩‍🏫 Teacher</h2><p class="small">Attempts, hints, evidence, mode and report.</p><button class="ghost" onclick="exportRecord()">Download record</button> <button class="ghost" onclick="showGenres()">Genre engine</button></div>
 </aside></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/supabase.js"></script>
 <script src="supabase-config.js"></script>
 <script>
 const IMG={hero:"assets/hero.jpg",engineer:"assets/engineer.jpg",robot:"assets/robot.jpg",vet:"assets/vet.jpg",boy:"assets/boy.jpg",award:"assets/award.jpg"};
@@ -88,7 +101,7 @@ text:"On 20 April 2010, the Deepwater Horizon oil platform exploded in the Gulf 
 text:"Engineers discussed many techniques for fixing the broken well. The hardest problem was its depth. The well was more than a mile below the surface, far too deep for divers to reach safely. So robots with artificial arms and special tools worked in the dark water while people controlled them from above. Again and again, early attempts failed, and oil kept flowing. At the same time, responders worked in the water, in the sky, and on land. Boats placed barriers, aircraft watched the oil from above, and workers cleaned beaches. One device, called SWORD, mimicked a swimming-pool skimmer. It collected oily water from the surface, and its size and speed were flexible, so teams could change it for different conditions. Every technique helped, but stopping the leak completely took nearly three months."},
 {title:"Page 3 · Saving Life and Working as a Group",easy:"Dedicated vets rescued pelicans and turtles covered in oil. They cleaned and treated the animals. Photos from aircraft helped leaders send help to the right places. Storms were an obstacle. Firefighters, scientists, engineers, pilots, boat crews and vets each had a function. Their goal was the same. The Latin root viv means to live. By collaborating and never giving up, the teams plugged the well at last and began helping the Gulf recover, one beach and one animal at a time.",
 text:"While engineers fought the leak, dedicated wildlife teams rescued pelicans, turtles, and other animals covered in oil. Veterinarians cleaned and treated them, hoping each survivor could return to the sea. Photographs from aircraft helped leaders decide where workers and floating barriers were needed most. Storms became another obstacle, because wind and waves could spread the oil and stop the response. The story shows why people working as a group can do what one person cannot. Firefighters, scientists, engineers, pilots, boat crews, and vets each had a function. Their techniques were different, but their goal was the same. Even the Latin root viv, meaning to live, reminds us what was at stake: the lives of people and animals. By collaborating and refusing to give up, the teams finally plugged the well and began helping the Gulf recover."}];
-let S={name:"",classCode:"",submitted:false,mode:"Core",genre:"informative",step:0,xp:0,power:0,tools:[],log:[],attempts:{},hints:0,plan:"",trade:"",muted:false,music:true,evidence:"",report:"",done:{},flags:{},page:0,readDone:{}};
+let S={name:"",classCode:"",submitted:false,mode:"Core",genre:"informative",step:0,xp:0,power:0,tools:[],log:[],attempts:{},hints:0,plan:"",trade:"",muted:false,music:true,evidence:"",report:"",cer:{claim:"",evidence:"",reasoning:""},vocabSentence:"",revisedPlan:"",reviewStatus:"",done:{},flags:{},page:0,readDone:{}};
 try{let s=localStorage.getItem("radioReplyV2");if(s)S={...S,...JSON.parse(s)}}catch(e){}
 const steps=["Join","Briefing","Read story","Radio plan","Prove it","Decide","Words","Wildlife","Boss","Report","Certificate"];
 const $=id=>document.getElementById(id);
@@ -98,24 +111,24 @@ function log(t){if(!S.log.includes(t))S.log.push(t)}
 function awardOnce(k,x,tool){if(S.done[k])return false;S.done[k]=1;S.xp+=x;if(tool&&!S.tools.includes(tool))S.tools.push(tool);save();return true}
 function attempt(k){S.attempts[k]=(S.attempts[k]||0)+1;save()}
 /* ---- audio: embedded human-like voices + adaptive music + SFX ---- */
-let voiceAudio=null,actx=null,musicTimer=null,musicStep=0;
+let voiceAudio=null,actx=null,musicTimer=null,musicStep=0,musicGain=.018;
 function ensureCtx(){try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state=="suspended")actx.resume()}catch(e){}return actx}
 function tone(f,t0,d,type,g){let c=ensureCtx();if(!c)return;let o=c.createOscillator(),gn=c.createGain();o.type=type||"sine";o.frequency.value=f;gn.gain.setValueAtTime(0,c.currentTime+t0);gn.gain.linearRampToValueAtTime(g||.05,c.currentTime+t0+.04);gn.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t0+d);o.connect(gn).connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+d+.05)}
 function sfx(kind){if(S.muted)return;try{if(kind=="good"){tone(659,0,.22,"sine",.07);tone(880,.12,.3,"sine",.07)}else if(kind=="bad"){tone(220,0,.25,"triangle",.06);tone(174,.16,.32,"triangle",.06)}else if(kind=="power"){tone(523,0,.18,"sine",.06);tone(659,.1,.18,"sine",.06);tone(784,.2,.34,"sine",.07)}else tone(440,0,.12,"sine",.04)}catch(e){}}
 function startMusic(){stopMusic();if(!S.music||S.muted)return;let g=GENRES[S.genre].music;
- let play=()=>{if(!S.music||S.muted)return;let scale=g.scale;let f=scale[musicStep%scale.length];tone(f,0,g.tempo/1000*.95,g.wave,.018);tone(f/2,0,g.tempo/1000*.95,"sine",.014);if(musicStep%4==2)tone(scale[(musicStep+2)%scale.length]*2,.4,1.2,"sine",.008);musicStep++};
+ let play=()=>{if(!S.music||S.muted)return;let scale=g.scale;let f=scale[musicStep%scale.length];tone(f,0,g.tempo/1000*.95,g.wave,musicGain);tone(f/2,0,g.tempo/1000*.95,"sine",musicGain*.75);if(musicStep%4==2)tone(scale[(musicStep+2)%scale.length]*2,.4,1.2,"sine",.008);musicStep++};
  play();musicTimer=setInterval(play,g.tempo)}
 function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null}
 function toggleMusic(){S.music=!S.music;save();if(S.music){ensureCtx();startMusic()}else stopMusic();renderSide()}
-function toggleMute(){S.muted=!S.muted;if(S.muted){stopVoice();stopMusic()}else startMusic();save();renderSide()}
+function toggleMute(){S.muted=!S.muted;if(S.muted)stopVoice();save();renderSide()}
 function stopVoice(){try{if(voiceAudio){voiceAudio.pause();voiceAudio=null}}catch(e){}document.querySelectorAll(".speaking").forEach(e=>e.classList.remove("speaking"))}
 function voiceSrc(file){return (window.AUDIO_DATA&&window.AUDIO_DATA[file])||("assets/audio/"+file+".mp3")}
-function playVoice(file,el){return new Promise(res=>{if(S.muted){res();return}stopVoice();
+function playVoice(file,el){return new Promise(res=>{if(S.muted){res();return}stopVoice();musicGain=.004; /* duck music under speech */
  try{voiceAudio=new Audio(voiceSrc(file));voiceAudio.preload="auto";voiceAudio.volume=1;voiceAudio.muted=false;if(el)el.classList.add("speaking");
-  let done=()=>{if(el)el.classList.remove("speaking");res()};
+  let done=()=>{musicGain=.018;if(el)el.classList.remove("speaking");res()};
   voiceAudio.onended=done;voiceAudio.onerror=done;
   let p=voiceAudio.play();if(p)p.catch(done)}
- catch(e){res()}})}
+ catch(e){musicGain=.018;res()}})}
 async function autoSpeak(pairs){for(let[file,id]of pairs){if(S.muted)break;await playVoice(file,$(id))}}
 function usePower(){if(S.power<1){showModal("⚡ Evidence Lens","Earn a power-up first by finding evidence or using a new word.");return}
  S.power--;S.hints++;save();sfx("power");document.querySelectorAll(".choice,.excerpt").forEach(e=>{if(/deep|mile|below|divers|photograph|barrier/i.test(e.textContent))e.classList.add("lens")});
@@ -132,7 +145,7 @@ function setMode(m){S.mode=m;save();render()}
 function chat(img,name,text,id,voiceFile){return `<div class="chat" id="${id||''}"><img class="avatar" alt="" src="${img}"><div class="bubble"><b>${name}</b> <span class="wave">)))</span><p>${text}</p>${voiceFile?`<button class="secondary" onclick="playVoice('${voiceFile}',this.closest('.chat'))">↻ Hear again</button>`:''}</div></div>`}
 function myPlaceholder(text){return `<div class="chat me"><img class="avatar" alt="You" src="${IMG.boy}"><div class="bubble"><b>${esc(S.name||"You")} · Coordinator</b><p>${esc(text)}</p></div></div>`}
 function myBubble(text){return `<div class="chat me"><img class="avatar" alt="You" src="${IMG.boy}"><div class="bubble"><b>${esc(S.name||"You")} · Coordinator</b><p>${esc(text)}</p></div></div>`}
-function vocabify(t){for(let w in VOCAB)t=t.replace(new RegExp("\\b"+w+"\\b","gi"),m=>`<span class="vocab" onclick="showWord('${w}')">${m}</span>`);return t}
+function vocabify(t){for(let w in VOCAB)t=t.replace(new RegExp("\\b"+w+"\\b","gi"),m=>`<span class="vocab" tabindex="0" role="button" aria-label="Word card: ${w}" onclick="showWord('${w}')" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();showWord('${w}')}">${m}</span>`);return t}
 function highlightClues(t){if(S.mode!="Support")return t;return t.replace(/(more than a mile below|too deep for divers|nearly three months|different function|kept leaking|photos from aircraft|photographs from aircraft|working as a group)/gi,'<mark class="clue">$1</mark>')}
 function showModal(t,body){document.querySelectorAll(".modal").forEach(m=>m.remove());let d=document.createElement("div");d.className="modal";
  d.innerHTML=`<div class="box"><h2>${t}</h2><div>${body}</div><br><button onclick="this.closest('.modal').remove()">Close</button></div>`;
@@ -150,9 +163,9 @@ function hintBtn(text){return S.mode=="Challenge"?"":`<button class="ghost" oncl
 function render(){renderSide();let a=$("app");
 if(S.step==0)a.innerHTML=`<div class="hero"><div><h1>Water Station: Radio Reply</h1><p>Grade 5 · Gulf Spill Superheroes · You are the Response Coordinator.</p></div></div>
 <div class="card"><h2>Join the team</h2><p>On 20 April 2010, the Deepwater Horizon platform exploded in the Gulf of Mexico. A team needs your reading, your evidence and your voice.</p>
-<p class="small">Engineer Maya and Dr Samir are game characters. The story facts come from your Grade 5 Shared Read, pp.38–41. Music and voices start when you press Start.</p>
+<p class="small">Engineer Maya and Dr Samir are game characters. The story facts come from your Grade 5 Shared Read, pp.38–41. Music and voices start when you press Start.</p><p class="small">🕊️ Real history: engineers capped the real well after nearly three months. Your choices in this game are practice decisions, not history. We remember the 11 workers who died in the explosion.</p>
 <label>Your first name or nickname</label><input id="name" value="${esc(S.name)}" placeholder="e.g. Sam">
-<label>Class code (from your teacher)</label><input id="classCode" value="${esc(S.classCode)}" placeholder="e.g. GRADE5A" autocapitalize="characters" onkeydown="if(event.key=='Enter')start()">
+<label>Class code (optional — from your teacher; you can add it later)</label><input id="classCode" value="${esc(S.classCode)}" placeholder="e.g. GRADE5A" autocapitalize="characters" onkeydown="if(event.key=='Enter')start()">
 <label>Choose your path — they are really different:</label>
 <div class="modecards">
 <button class="${S.mode=='Support'?'sel':''}" onclick="pickMode('Support',this)"><b>🌱 Support</b><br><span class="small">Easier language, highlighted clues, sentence frames, hints, fewer choices.</span></button>
@@ -167,7 +180,7 @@ else if(S.step==2){let p=PAGES[S.page];let txt=S.mode=="Support"?p.easy:p.text;
  a.innerHTML=`<div class="card"><h2>📖 The Whole Story · ${S.mode}</h2>
  <p class="small">${S.mode=="Support"?"Easier language. Yellow highlights show key clues. Tap a yellow word for its flashcard.":"Tap a yellow word for its flashcard: meaning, synonym, antonym and pronunciation."}</p>
  <div class="tabs">${PAGES.map((x,i)=>`<button class="${i==S.page?'on':''}" onclick="S.page=${i};save();render();afterRender()">${S.readDone[i]?"✅":"📄"} Page ${i+1}</button>`).join("")}</div>
- <h3>${p.title}</h3><div class="excerpt" id="excerpt">${vocabify(highlightClues(txt))}</div><br>
+  <h3>${p.title}</h3><div class="excerpt" id="excerpt">${paras(txt).map((para,i)=>`<p id="para${i}">${vocabify(highlightClues(para))}</p><button class="secondary" onclick="readPara(${i})">🔊 Replay paragraph ${i+1}</button>`).join("")}</div><br>
  <button class="secondary" onclick="readPage()">🔊 Read this page aloud</button> <button class="secondary" onclick="stopVoice()">⏹️ Stop voice</button>
  ${S.page<2?`<button onclick="S.readDone[${S.page}]=1;S.page++;save();render();afterRender()">Next page →</button>`:`<button onclick="S.readDone[2]=1;save();go(3)">Answer Maya's radio call →</button>`}
  <div id="fb"></div></div>`}
@@ -197,6 +210,7 @@ else if(S.step==4){let extra=S.mode=="Challenge"?["Robots had tools, and the wel
 else if(S.step==5)a.innerHTML=`<div class="card"><h2>⚖️ Trade-off decision</h2>
 <p>You have one robot team today. Maya wants speed. Dr Samir wants wildlife protected. Your choice changes what happens next — but it cannot change history.</p>
 ${S.mode=="Support"?'<div class="frame">Frame: I choose ___ because ___ and ___.</div>':''}
+<div class="scenebox" id="scenebox" aria-label="Animated scene: oil moving toward birds"><div class="oil"></div><div class="birds">🕊️🕊️</div><div class="barrier">🟧🟧🟧</div><div class="boat">⛵</div></div>
 <div class="grid">
 <button class="choice" onclick="trade('speed')">⚡ Fastest repair<br><span class="small">Risk: oil spreads toward animals while you work.</span></button>
 <button class="choice" onclick="trade('balanced')">🧭 Balanced plan<br><span class="small">Robot repairs + boats place barriers for wildlife. Slower, safer.</span></button>
@@ -232,15 +246,19 @@ else if(S.step==9)a.innerHTML=`<div class="card"><h2>🎙️ Oral Report</h2>
 ${chat(IMG.engineer,"Engineer Maya",`Final report, Coordinator ${esc(S.name)}. Give your plan, your evidence, and what it means. About 20 seconds. You can do this.`,"chat-maya","maya-final")}
 <p><b>${S.mode=="Support"?"Frame: My plan is ___. The text says ___. This means ___.":S.mode=="Challenge"?"No frame. Claim + evidence + implication + trade-off.":"Starter: My plan is… because the text says…"}</b></p>
 <div class="replybox" id="myreply">${myPlaceholder("Your final report to Maya will appear here.")}</div>
-<div class="controls"><textarea id="report" placeholder="Write or dictate your report..." oninput="document.getElementById('myreply').innerHTML=myBubble(this.value||'Your final report to Maya will appear here.')">${esc(S.report)}</textarea>
+ <div class="controls cer"><p><span class="reviewtag">Your teacher reviews this — it is not marked correct automatically.</span></p>
+ <div class="frame">Teacher rubric: ✅ Accurate claim · ✅ Relevant evidence (real quote) · ✅ Explained reasoning</div>
+ <label>1 · Claim — my plan (accurate)</label><textarea id="cerClaim" placeholder="My plan is to send robots with artificial arms.">${esc(S.cer.claim)}</textarea>
+ <label>2 · Evidence — copy a real quote from the text (relevant)</label><textarea id="cerEvidence" placeholder="The text says the well was more than a mile below and too deep for divers.">${esc(S.cer.evidence)}</textarea>
+ <label>3 · Reasoning — explain what the evidence means (explained)</label><textarea id="cerReasoning" placeholder="This means people could not reach the well safely, so robots were needed.">${esc(S.cer.reasoning)}</textarea>
 <button class="secondary" id="recBtn" onclick="recordReport(this)">🎙️ Record / speak</button>
 <button class="secondary" id="hearBtn" style="display:none" onclick="playRec()">▶️ Hear myself</button>
-<button class="secondary" onclick="recognize('report')">🗣️ Speech to text</button> <span id="rec" class="small"></span><br><br>
+<button class="secondary" onclick="recognize('cerClaim')">🗣️ Speech to text</button> <span id="rec" class="small"></span><br><br>
 <button onclick="finish()">Send final report 🏅</button></div></div>`;
 else a.innerHTML=`<div class="cert" style="background:${GENRES[S.genre].cert}"><div class="inner">
 <p>This certificate is proudly presented to</p>
-<div class="name">${esc(S.name||"Hero")}</div>
-<p>for reading with courage, proving ideas with evidence,<br>protecting wildlife, and speaking like a true hero coordinator.</p>
+<div class="name">${esc(S.name||"Coordinator")}</div>
+<p>for completing the mission only — final approval is by your teacher after review:<br>reading with courage, using evidence,<br>protecting wildlife, and speaking like a true hero coordinator.</p><p><span class="reviewtag">📨 Ready for teacher review</span></p>
 <p><b>You did it! Great readers ask questions, find clues, and never give up.</b><br>Keep reading. Keep thinking. The next story needs a hero like you.</p>
 <div class="sig"><div>Teacher signature</div></div>
 </div></div><br><div class="noprint" style="text-align:center">
@@ -256,15 +274,18 @@ function afterRender(){if(S.step==6)checkWords();if(S.muted)return;
  else if(S.step==7)autoSpeak([["samir-wild","chat-samir"]]);
  else if(S.step==9)autoSpeak([["maya-final","chat-maya"]])}
 function pickMode(m,btn){S.mode=m;document.querySelectorAll(".modecards button").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");save()}
-function start(){ensureCtx();S.name=($("name")?$("name").value.trim():"")||S.name||"Hero";S.classCode=($("classCode")?$("classCode").value.trim().toUpperCase():"")||S.classCode||"";save();startMusic();sfx("power");go(1)}
-function resetAll(){if(confirm("Start again? Saved mission will be cleared.")){stopVoice();S={name:"",classCode:S.classCode||"",submitted:false,mode:"Core",genre:S.genre,step:0,xp:0,power:0,tools:[],log:[],attempts:{},hints:0,plan:"",trade:"",muted:S.muted,music:S.music,evidence:"",report:"",done:{},flags:{},page:0,readDone:{}};evOk=false;infOk=false;recUrl="";recBlob=null;save();render()}}
-function readPage(){playVoice("read"+(S.page+1),$("excerpt"));awardOnce("read"+S.page,10)}
+function start(){ensureCtx();S.name=($("name")?$("name").value.trim():"")||S.name||"Coordinator";S.classCode=$("classCode")?$("classCode").value.trim().toUpperCase():(S.classCode||"");save();startMusic();sfx("power");go(1)}
+function resetAll(){if(confirm("Start again? Saved mission will be cleared.")){stopVoice();S={name:"",classCode:S.classCode||"",submitted:false,mode:"Core",genre:S.genre,step:0,xp:0,power:0,tools:[],log:[],attempts:{},hints:0,plan:"",trade:"",muted:S.muted,music:S.music,evidence:"",report:"",done:{},flags:{},page:0,readDone:{}};evOk=false;infOk=false;recs={plan:{url:"",blob:null},report:{url:"",blob:null}};save();render()}}
+function paras(t){let ss=t.split(/(?<=[.!?]) /),h=Math.ceil(ss.length/2);return[ss.slice(0,h).join(" "),ss.slice(h).join(" ")]}
+function readPara(i){let base=(S.mode=="Support"?"readeasy":"read")+(S.page+1)+"ab"[i];playVoice(base,$("para"+i));awardOnce("read"+S.page,10)}
+async function readPage(){await playVoice((S.mode=="Support"?"readeasy":"read")+(S.page+1)+"a",$("para0"));await playVoice((S.mode=="Support"?"readeasy":"read")+(S.page+1)+"b",$("para1"));awardOnce("read"+S.page,10)}
 function feedback(id,ok,msg){let f=$(id);if(f)f.innerHTML=`<div class="feedback ${ok?'good':'try'}">${msg}</div>`;sfx(ok?"good":"bad")}
 function plan(p){attempt("plan");p=String(p||"").trim();let low=p.toLowerCase();
  if(!p){feedback("fb",false,"Maya: “I heard static. Choose, type, or speak your plan.”");return}
  $("myreply").innerHTML=myBubble(p);
  let negRobot=/not robots|no robots|don't send robots|do not send robots/.test(low);
- let wantsRobot=/robot/.test(low)&&!negRobot, wantsDivers=/diver/.test(low)&&!/not divers|no divers/.test(low);
+ let wantsRobot=/robot/.test(low)&&!negRobot;
+ let wantsDivers=/(send|use|choose|pick)[^.]{0,20}diver/.test(low)&&!/too deep for divers|not divers|no divers|instead of divers/.test(low);
  if(wantsRobot&&!wantsDivers){S.plan="robots";awardOnce("plan",15,"Radio Voice");save();
   feedback("fb",true,"Maya: “Robots. Now prove that choice from the story.”");
   $("fb").innerHTML+=`<button onclick="go(4)">Prove it →</button>`}
@@ -282,11 +303,34 @@ function checkProve(){let n=$("next");if(n)n.disabled=!(evOk&&infOk)}
 function trade(t){attempt("trade");if(S.done.trade&&S.trade!==t){showModal("⚖️ Decision locked","Your trade-off is already logged. History moves on.");return}
  S.trade=t;let msg=t=="balanced"?"Maya and Dr Samir both accept your plan. Repair continues and barriers protect sensitive areas. Slower — but stronger.":t=="speed"?"Repair starts fast, but Dr Samir radios: oil is reaching pelicans. You must send help and lose time.":"Animals are protected first, but Maya warns the leak is still flowing. You must restart repair under pressure.";
  log("Trade-off: "+t);awardOnce("trade",t=="balanced"?25:12,"Decision Maker");save();
- feedback("fb",true,msg);$("fb").innerHTML+=`<button onclick="go(6)">Continue →</button>`}
+ let sc=$("scenebox");if(sc)sc.classList.add("acted-"+t);
+ let result=t=="speed"?"⚡ Result: repair starts fast, but the oil reaches the pelicans. Dr Samir needs a rescue now.":t=="balanced"?"🧭 Result: the barrier holds the oil back while robots repair. Pelicans stay safer, repair is slower.":"🐢 Result: the rescue boat saves animals first, but the leak grows while repair waits.";
+ msg=result;
+ feedback("fb",true,msg+" 👀 Watch the oil move toward the birds.");
+ $("fb").innerHTML+=`<div class="cer"><h3>Revise your plan</h3><p>Send a barrier or a rescue boat, then prove your revision with evidence from the text.</p>
+ <div class="grid"><button class="choice" onclick="document.getElementById('revise').value='I will send a barrier because the text says boats placed barriers to protect sensitive areas.'">🟧 Send a barrier</button>
+ <button class="choice" onclick="document.getElementById('revise').value='I will send a rescue boat because the text says dedicated teams rescued pelicans and turtles covered in oil.'">⛵ Send a rescue boat</button></div>
+ <label>Justify it with a line from the story (copy exact words)</label>
+ <div class="grid"><button class="choice" onclick="document.getElementById('reviseQuote').value='boats placed barriers'">“boats placed barriers”</button>
+ <button class="choice" onclick="document.getElementById('reviseQuote').value='dedicated wildlife teams rescued pelicans, turtles, and other animals covered in oil'">“dedicated wildlife teams rescued pelicans…”</button></div>
+ <input id="reviseQuote" placeholder="Exact quote from the story">
+ <label>Your revised plan + evidence</label><textarea id="revise" placeholder="I will send ___ because the text says ___">${esc(S.revisedPlan)}</textarea>
+ <button onclick="reviseTrade()">Send revised plan</button><div id="fb3"></div></div>`}
+function reviseTrade(){let t=$("revise").value.trim();attempt("revise");
+ let q=($("reviseQuote")?$("reviseQuote").value.trim():"");
+ if(t.length<35||!/barrier|boat|rescue/i.test(t)||!/because|text says|evidence/i.test(t)||!isQuote(q)){feedback("fb3",false,"Add your action (barrier or rescue boat), because…, and copy an exact quote line from the story.");return}
+ t=t+" Quote: \""+q+"\"";
+ S.revisedPlan=t;S.reviewStatus="Ready for teacher review";log("Revised plan: "+t);awardOnce("revise",15);save();
+ feedback("fb3",true,"📨 Revised plan sent. <span class=reviewtag>Ready for teacher review</span>");
+ $("fb3").innerHTML+=`<button onclick="go(6)">Continue →</button>`}
 function wordAns(w,ok,b){attempt("vocab");if(w==ok){awardOnce("wq-"+ok,10);log("Used word: "+w);b.classList.add("sel");sfx("good")}
  else{b.classList.add("wrong");sfx("bad");showModal("Try again","Flip the flashcard and think about the meaning in the story.")}checkWords()}
-function ownWord(){let t=$("own").value;if(t.toLowerCase().includes("obstacle")&&t.length>20){awardOnce("wq-own",15,"Word Builder");log("My sentence: "+t);sfx("good");checkWords()}
- else{sfx("bad");showModal("Word Power","Use <b>obstacle</b> in a full sentence, with because.")}}
+function ownWord(){let t=$("own").value.trim(),low=t.toLowerCase();
+ let meta=/word obstacle|obstacle is in|this sentence|the word/.test(low);
+ let meaningful=low.includes("obstacle")&&/because|so |made|blocked|stopped|hard|difficult/.test(low)&&t.split(/\s+/).length>=7&&!meta;
+ if(meaningful){S.vocabSentence=t;S.reviewStatus="Ready for teacher review";awardOnce("wq-own",15,"Word Builder");log("My sentence: "+t);save();sfx("good");
+  feedback("fb",true,"📨 Sentence sent. <span class=reviewtag>Ready for teacher review</span>");checkWords()}
+ else{sfx("bad");showModal("Word Power","Show the meaning in a real situation: <b>___ was an obstacle because it made ___ hard.</b> Do not just put the word in a sentence.")}}
 function checkWords(){let done=Object.keys(S.done).filter(k=>k.startsWith("wq")).length;let n=$("next");
  if(done>=6){if(awardOnce("wordpower",0)){S.power++;sfx("power")}save();feedback("fb",true,"✅ Word Power complete: 6 of 6. +1 power-up.");if(n)n.disabled=false}else if(done>0)feedback("fb",true,"✅ Word tasks done: "+done+" of 6. Keep going!")}
 function second(k,b){attempt("second");let mr=$("myreply");if(mr)mr.innerHTML=myBubble(b.textContent.trim());if(k=="good"){awardOnce("second",20,"Wildlife Hero");save();log("Protected wildlife and repair together");b.classList.add("sel");
@@ -296,37 +340,45 @@ function second(k,b){attempt("second");let mr=$("myreply");if(mr)mr.innerHTML=my
 function boss(i,b){attempt("boss");if(i==0){awardOnce("boss",25,"Boss Badge");save();log("Boss inference: photos guided where help went");b.classList.add("sel");
   feedback("fb",true,"✅ New text, same hero skill: inference from evidence.");$("next").disabled=false}
  else{b.classList.add("wrong");feedback("fb",false,"Look at what leaders did after seeing the photographs.")}}
-let chunks=[],recorder=null,recUrl="",recBlob=null,recStream=null,recTimer=null;
+let chunks=[],recorder=null,recs={plan:{url:"",blob:null},report:{url:"",blob:null}},recStage="plan",recStream=null,recTimer=null;
 async function recordInto(el,btn){ensureCtx();if(recorder&&recorder.state=="recording"){recorder.stop();return}
  try{if(!navigator.mediaDevices||!window.MediaRecorder)throw 0;
   recStream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];
   let mime=["audio/webm","audio/mp4","audio/ogg"].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
   recorder=new MediaRecorder(recStream,mime?{mimeType:mime}:undefined);
   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  recorder.onstop=()=>{clearTimeout(recTimer);recBlob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});recUrl=URL.createObjectURL(recBlob);
+  recorder.onstop=()=>{clearTimeout(recTimer);let b=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});recs[recStage]={blob:b,url:URL.createObjectURL(b)};
    el.textContent="✅ Recorded. Press Hear myself, or record again.";if(btn)btn.textContent="🎙️ Record again";
    let h=$("hearBtn");if(h)h.style.display="";recStream.getTracks().forEach(t=>t.stop());sfx("good");
    let mr=$("myreply");if(mr)mr.innerHTML=myBubble("🎙️ Voice reply recorded.")};
   recorder.start();el.textContent="🔴 Recording… tap the button again to stop.";if(btn)btn.textContent="⏹️ Stop recording";
   recTimer=setTimeout(()=>{if(recorder&&recorder.state=="recording")recorder.stop()},45000)}
  catch(e){el.textContent="🎙️ Microphone is not available or not allowed here. Speak aloud to your teacher or a partner, or type. You can still finish."}}
-function recordReply(btn){recordInto($("rec"),btn)}
-function recordReport(btn){recordInto($("rec"),btn)}
-function playRec(){if(recUrl)new Audio(recUrl).play();else showModal("Hear myself","Record first, or speak aloud and ask a partner to listen.")}
+function recordReply(btn){recStage="plan";recordInto($("rec"),btn)}
+function recordReport(btn){recStage="report";recordInto($("rec"),btn)}
+function playRec(stage){stage=stage||(S.step==9?"report":"plan");if(recs[stage].url)new Audio(recs[stage].url).play();else showModal("Hear myself","Record this stage first, or speak aloud and ask a partner to listen.")}
 function recognize(id){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;let el=$(id);
  if(!SR){showModal("Speech to text","Speech recognition is not available in this browser. Record your voice, speak to a partner, or type.");return}
  try{let r=new SR();r.lang="en-US";r.onresult=e=>{el.value=e.results[0][0].transcript};r.onerror=()=>showModal("Speech to text","I could not hear that. Try again, record, or type.");r.start()}
  catch(e){showModal("Speech to text","Speech recognition could not start here. Record or type instead.")}}
-function finish(){S.report=$("report").value;
- if(S.report.trim().length<25&&!recUrl){sfx("bad");showModal("Oral report","Give a fuller report: plan + evidence + meaning.");return}
- if(S.report.trim()&&!/deep|diver|robot|mile|evidence|text says/i.test(S.report)){sfx("bad");showModal("Oral report","Add your evidence: what does the text say about depth, divers, or robots?");return}
- log("Final report sent");awardOnce("finish",30,"Hero Coordinator");save();sfx("power");go(10)}
+function isQuote(q){q=String(q||"").toLowerCase().replace(/[“”"]/g,"").trim();if(q.length<12)return false;
+ let corpus=PAGES.map(p=>(p.text+" "+p.easy).toLowerCase()).join(" ");
+ return corpus.includes(q)||["more than a mile below","too deep for divers","robots with artificial arms","boats placed barriers","nearly three months"].some(x=>q.includes(x))}
+function finish(){S.cer={claim:$("cerClaim").value.trim(),evidence:$("cerEvidence").value.trim(),reasoning:$("cerReasoning").value.trim()};
+ let written=S.cer.claim.length>=15&&S.cer.evidence.length>=20&&S.cer.reasoning.length>=20;
+ if(!written&&!recs.report.blob){sfx("bad");showModal("Final report","Complete Claim + Evidence + Reasoning, or record your final report in this stage. An earlier recording cannot be reused here.");return}
+ if(written&&!isQuote(S.cer.evidence.replace(/^the text says\s*/i,""))&&!isQuote(S.cer.evidence)){sfx("bad");showModal("Evidence must be a real quote","Copy exact words from the story, for example: “more than a mile below” or “too deep for divers”. Your teacher will check it.");return}
+ S.report="Claim: "+S.cer.claim+"\nEvidence: "+S.cer.evidence+"\nReasoning: "+S.cer.reasoning;
+ S.reviewStatus="Ready for teacher review";log("Final report ready for teacher review");awardOnce("finish",30,"Hero Coordinator");save();sfx("power");go(10);celebrate()}
+function celebrate(){let c=document.createElement("div");c.className="confetti";let cols=["#0f766e","#f59e0b","#38bdf8","#22c55e","#f97316"];
+ for(let i=0;i<70;i++){let e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.background=cols[i%5];e.style.animationDelay=(Math.random()*.8)+"s";c.appendChild(e)}
+ document.body.appendChild(c);setTimeout(()=>c.remove(),4500)}
 
 /* ---- Send to teacher (Supabase; mock/local until config keys are added) ---- */
 function sbClient(){let c=window.SUPABASE_CONFIG||{};let k=c.publishableKey||c.anonKey;if(!c.url||!k||/YOUR_|PLACEHOLDER/.test(c.url+k)||!window.supabase)return null;
  return window.supabase.createClient(c.url,k)}
 function submissionPayload(recordingPath){return {p_class_code:(S.classCode||"").trim().toUpperCase(),p_student_name:S.name||"Hero",
- p_mode:S.mode,p_genre:S.genre,p_xp:S.xp,p_answers:{plan:S.plan,evidence:S.evidence,trade_off:S.trade,attempts:S.attempts,hints:S.hints,log:S.log,tools:S.tools},
+ p_mode:S.mode,p_genre:S.genre,p_xp:S.xp,p_answers:{plan:S.plan,evidence:S.evidence,trade_off:S.trade,revised_plan:S.revisedPlan,cer:S.cer,vocab_sentence:S.vocabSentence,review_status:S.reviewStatus||"Ready for teacher review",attempts:S.attempts,hints:S.hints,log:S.log,tools:S.tools},
  p_report:S.report||"",p_recording_path:recordingPath||null}}
 async function sendToTeacher(){let btn=$("sendTeacherBtn"),st=$("sendStatus");
  if(S.submitted){if(st)st.textContent="Already sent to your teacher. ✅";return}
@@ -335,12 +387,12 @@ async function sendToTeacher(){let btn=$("sendTeacherBtn"),st=$("sendStatus");
  try{let sb=sbClient();
   if(!sb){ /* Mock/local mode: proves the flow before Supabase keys exist. */
    let all=[];try{all=JSON.parse(localStorage.getItem("radioReplySubmissions")||"[]")}catch(e){}
-   all.push({id:"mock-"+Date.now(),created_at:new Date().toISOString(),class_code:S.classCode,student_name:S.name,mode:S.mode,genre:S.genre,xp:S.xp,answers:submissionPayload(null).p_answers,report:S.report,recording_path:recBlob?"mock-recording":"",mock:true});
+   all.push({id:"mock-"+Date.now(),created_at:new Date().toISOString(),class_code:S.classCode,student_name:S.name,mode:S.mode,genre:S.genre,xp:S.xp,answers:submissionPayload(null).p_answers,report:S.report,recording_path:recs.report.blob?"mock-recording":"",mock:true});
    localStorage.setItem("radioReplySubmissions",JSON.stringify(all));
    S.submitted=true;save();if(btn)btn.textContent="✅ Sent to teacher (demo mode)";
    if(st)st.textContent="Saved in demo mode on this device. Your teacher will connect the class database soon.";sfx("power");return}
   let recordingPath=null;
-  if(recBlob){let ext=(recBlob.type.includes("mp4")?"m4a":recBlob.type.includes("ogg")?"ogg":"webm");
+  if(recs.report.blob){let recBlob=recs.report.blob;let ext=(recBlob.type.includes("mp4")?"m4a":recBlob.type.includes("ogg")?"ogg":"webm");
    recordingPath="incoming/"+crypto.randomUUID()+"."+ext;
    let up=await sb.storage.from("recordings").upload(recordingPath,recBlob,{contentType:recBlob.type,upsert:false});
    if(up.error)throw up.error}
@@ -351,7 +403,7 @@ async function sendToTeacher(){let btn=$("sendTeacherBtn"),st=$("sendStatus");
  catch(e){if(btn){btn.disabled=false;btn.textContent="📤 Send to teacher"}
   if(st)st.textContent="Could not send. Check your class code and internet, then try again.";
   showModal("Send to teacher","Sending failed: "+esc(e.message||e)+"<br>Check the class code your teacher gave you, then try again.")}}
-function exportRecord(){let txt=`Gulf Spill Radio Reply — Teacher Record\nName: ${S.name}\nMode: ${S.mode}\nGenre: ${S.genre}\nXP: ${S.xp}\nAttempts: ${JSON.stringify(S.attempts)}\nHints used: ${S.hints}\nEvidence: ${S.evidence}\nTrade-off: ${S.trade}\nLog:\n${S.log.join("\n")}\nReport:\n${S.report}`;
+function exportRecord(){let txt=`Gulf Spill Radio Reply — Teacher Record\nName: ${S.name}\nMode: ${S.mode}\nGenre: ${S.genre}\nXP: ${S.xp}\nAttempts: ${JSON.stringify(S.attempts)}\nHints used: ${S.hints}\nEvidence: ${S.evidence}\nTrade-off: ${S.trade}\nRevised plan: ${S.revisedPlan}\nReview status: ${S.reviewStatus}\nVocabulary sentence: ${S.vocabSentence}\nLog:\n${S.log.join("\n")}\nReport:\n${S.report}`;
  let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="radio-reply-teacher-record.txt";a.click()}
 function showGenres(){showModal("🎭 Genre engine",Object.entries(GENRES).map(([k,v])=>`<p><button class="secondary" onclick="setGenre('${k}')">${v.label}</button> <b>${v.role}</b> · ${v.partner}<br><span class="small">${v.toolkit} · Music adapts · Move: ${v.move} · Proof: ${v.proof}</span></p>`).join("")+'<p class="small">Pick a genre: the toolkit name, tools, role and background music change with it. Same engine, new story config.</p>')}
 function setGenre(g){S.genre=g;save();document.querySelectorAll(".modal").forEach(m=>m.remove());startMusic();render();showModal("🎭 "+GENRES[g].label,`Toolkit is now <b>${GENRES[g].toolkit}</b> and the music has adapted. Role: ${GENRES[g].role}.`)}
