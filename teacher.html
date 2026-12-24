@@ -1,28 +1,27 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Teacher Dashboard — Interactive Reading</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+<title>Inside the Story — Teacher Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
 <style>
-:root{--ink:#0b2a3d;--deep:#062033;--sea:#075985;--sky:#e0f2fe;--sand:#fef3c7;--gold:#f59e0b;--orange:#f97316;--line:#dbeafe;--mut:#526b7a;--ok:#047857;--bad:#dc2626}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,#062033 0,#0a3550 340px,#eef6fb 341px);color:var(--ink);min-height:100vh}
+:root{--ink:#17352f;--deep:#07332f;--sea:#0f766e;--sky:#ccfbf1;--sand:#fef3c7;--gold:#d97706;--orange:#c2410c;--line:#d7e8df;--mut:#5b6f68;--ok:#047857;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,#07332f 0,#0b4f46 360px,#f7f1e5 361px);color:var(--ink);min-height:100vh;position:relative}body::before{content:"";position:fixed;inset:0;background:url("assets/dashboard-hero.jpg") center/cover no-repeat;opacity:.07;filter:blur(2px) saturate(.85);pointer-events:none;z-index:-1}
 a{color:var(--sea);font-weight:700}button{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;background:var(--orange);color:#fff;min-height:46px;font-size:15px}
-button.secondary{background:var(--sky);color:#075985}button.ghost{background:#fff;color:var(--sea);border:2px solid var(--line)}button.danger{background:var(--bad)}button:disabled{opacity:.45;cursor:default}
-input,select{min-width:0;width:100%;padding:11px 12px;border:2px solid #bae6fd;border-radius:12px;font-size:16px;background:#fff;color:var(--ink);min-height:46px}
+button.secondary{background:var(--sky);color:#115e59}button.ghost{background:#fff;color:var(--sea);border:2px solid var(--line)}button.danger{background:var(--bad)}button:disabled{opacity:.45;cursor:default}
+input,select{min-width:0;width:100%;padding:11px 12px;border:2px solid #99d5c8;border-radius:12px;font-size:16px;background:#fff;color:var(--ink);min-height:46px}
 .topbar{max-width:1240px;margin:auto;padding:16px 18px 0;display:flex;gap:12px;align-items:center;color:#fff;flex-wrap:wrap}
 .brand{display:flex;gap:12px;align-items:center}.brand .mark{width:48px;height:48px;border-radius:14px;background:#ffffff22;border:1px solid #ffffff44;display:grid;place-items:center;font-size:26px}
-.brand b{font-size:20px;display:block}.brand span{color:#bae6fd;font-size:13px}
+.brand b{font-size:20px;display:block}.brand span{color:#99f6e4;font-size:13px}
 main{max-width:1240px;margin:auto;padding:16px 18px 40px}
-.hero{position:relative;border-radius:24px;overflow:hidden;color:#fff;margin:14px 0;box-shadow:0 18px 44px #0007;min-height:230px;display:flex;align-items:flex-end}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,#041827e8 0,#041827b8 52%,#04182733 100%)}
-.hero .in{position:relative;padding:26px;max-width:720px}.hero h1{margin:0 0 8px;font-size:clamp(28px,4.5vw,44px);line-height:1.05}
-.hero p{margin:0;color:#e0f2fe;font-size:16px;line-height:1.5}
-.people{display:flex;gap:8px;margin-top:16px;align-items:center}.people img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid #fff}
-.people span{font-size:13px;color:#e0f2fe}
-.card{background:#fff;border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px #06203322}
+.hero{position:relative;border-radius:28px;overflow:hidden;color:#fff;margin:14px 0;box-shadow:0 22px 50px #07332f66;min-height:320px;display:flex;align-items:flex-end;border:1px solid #ffffff55}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,#042f2bee 0,#042f2bc9 42%,#042f2b22 72%,transparent 100%),linear-gradient(0deg,#042f2b99,transparent 55%)}
+.hero .in{position:relative;padding:34px;max-width:660px}.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:900;color:#fcd34d;margin-bottom:10px}.hero h1{margin:0 0 10px;font-size:clamp(40px,6vw,68px);line-height:.98;letter-spacing:-.03em;text-shadow:0 3px 24px #0008}
+.hero p{margin:0;color:#ecfdf5;font-size:17px;line-height:1.55;max-width:560px;text-shadow:0 2px 14px #0009}
+.people{display:flex;gap:8px;margin-top:18px;align-items:center;flex-wrap:wrap}.people span{font-size:13px;color:#fff;background:#042f2bb8;border:1px solid #ffffff55;border-radius:999px;padding:7px 11px;font-weight:800;backdrop-filter:blur(6px)}
+.card{background:#fffdf8;border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 12px 34px #07332f24;border:1px solid #eadfc9}
 .card h2{margin:0 0 6px;font-size:21px}.small{font-size:14px;color:var(--mut);line-height:1.5}
 .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
-.stat{background:#fff;border-radius:18px;padding:16px;box-shadow:0 10px 30px #06203322;border-top:5px solid var(--sea)}
+.stat{background:#fffdf8;border-radius:18px;padding:16px;box-shadow:0 10px 30px #07332f22;border-top:5px solid var(--sea)}
 .stat:nth-child(2){border-color:var(--gold)}.stat:nth-child(3){border-color:var(--ok)}.stat:nth-child(4){border-color:var(--orange)}.stat:nth-child(5){border-color:#7c3aed}.stat:nth-child(6){border-color:var(--bad)}
 .stat b{font-size:30px;display:block;line-height:1}.stat span{font-size:13px;color:var(--mut);font-weight:700}
 .stories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -30,50 +29,49 @@ main{max-width:1240px;margin:auto;padding:16px 18px 40px}
 .story img{width:100%;height:150px;object-fit:cover}.story .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .story h3{margin:0;font-size:18px}.story .meta{font-size:13px;color:var(--mut);line-height:1.6}
 .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-weight:800;font-size:12px;background:#dcfce7;color:#166534}
-.pill.soon{background:var(--sand);color:#92400e}.pill.code{background:#082f49;color:#fff;letter-spacing:1px}
+.pill.soon{background:var(--sand);color:#92400e}.pill.code{background:#07332f;color:#fff;letter-spacing:1px}
 .pill.level{background:var(--sand);border:1px solid var(--gold);color:#92400e}
 .story .links{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}.story .links a,.story .links button{flex:1;text-align:center;text-decoration:none;border-radius:12px;padding:11px 8px;font-weight:800;font-size:14px;min-height:44px}
-.story .links a{background:var(--orange);color:#fff}.story .links a.alt{background:var(--sky);color:#075985}
-.soonbox{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#0a3550,#075985);color:#bae6fd;font-size:44px}
+.story .links a{background:var(--orange);color:#fff}.story .links a.alt{background:var(--sky);color:#115e59}
+.soonbox{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#07332f,#0f766e 55%,#d97706);color:#fef3c7;font-size:44px}
 .filters>*{min-width:0}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:8px;margin:12px 0}
 .banner{display:none;background:#fff7ed;border:2px solid #fdba74;border-radius:16px;padding:14px 16px;margin-bottom:16px}
 .banner.show{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.banner b{color:#9a3412}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
-th{background:#f0f9ff;font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--sea)}
-tr:hover td{background:#f8fcff}.who-cell{display:flex;gap:10px;align-items:center}.who-cell img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+th{background:#ecfdf5;font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--sea)}
+tr:hover td{background:#f0fdf9}.who-cell{display:flex;gap:10px;align-items:center}.avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0f766e,#d97706);color:#fff;font-weight:900}
 .empty{text-align:center;padding:34px 16px;color:var(--mut)}.empty .big{font-size:40px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.modal{position:fixed;inset:0;background:#041827cc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{position:fixed;inset:0;background:#042f2bcc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal .box{background:#fff;border-radius:22px;padding:24px;max-width:680px;width:100%;max-height:90vh;overflow:auto}
 .modal h2{margin:0 0 4px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.kv{background:#f0f9ff;border-radius:14px;padding:12px}.kv b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--sea);margin-bottom:4px}
+.kv{background:#ecfdf5;border-radius:14px;padding:12px}.kv b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--sea);margin-bottom:4px}
 pre{white-space:pre-wrap;background:#f8fafc;border-radius:12px;padding:12px;font-family:inherit;font-size:14px;line-height:1.55}
 .login-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:0;padding:0;overflow:hidden}
-.login-wrap .side{position:relative;min-height:340px}.login-wrap .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.login-wrap .side .cap{position:absolute;left:0;right:0;bottom:0;padding:20px;color:#fff;background:linear-gradient(transparent,#041827e6)}
+.login-wrap .side{position:relative;min-height:360px}.login-wrap .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% center}
+.login-wrap .side .cap{position:absolute;left:0;right:0;bottom:0;padding:22px;color:#fff;background:linear-gradient(transparent,#042f2bf2)}
 .login-wrap .form{padding:28px}.login-wrap input{width:100%;margin:6px 0 12px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#082f49;color:#fff;padding:13px 20px;border-radius:14px;font-weight:700;box-shadow:0 14px 34px #0008;transition:.3s;z-index:80;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#07332f;color:#fff;padding:13px 20px;border-radius:14px;font-weight:700;box-shadow:0 14px 34px #0008;transition:.3s;z-index:80;max-width:92vw;text-align:center}
 .toast.show{transform:translateX(-50%)}
 @media(max-width:1020px){.stats{grid-template-columns:repeat(3,1fr)}.stories{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr 1fr}}
 @media(max-width:700px){main{padding:12px 12px 32px}.stats{grid-template-columns:1fr 1fr}.stories{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}
  .login-wrap{grid-template-columns:1fr}.login-wrap .side{min-height:190px}.grid2{grid-template-columns:1fr}
  table,thead,tbody,tr,td{display:block}thead{display:none}tr{border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:12px;background:#fff}
  td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:14px}td::before{content:attr(data-l);font-weight:800;color:var(--sea);font-size:12px;text-transform:uppercase;padding-top:3px}
- td:first-child::before{display:none}.hero .in{padding:20px}}
+ td:first-child::before{display:none}.hero{min-height:360px}.hero img.bg{object-position:68% center}.hero .shade{background:linear-gradient(0deg,#042f2bf5 0,#042f2bd9 58%,#042f2b66 100%)}.hero .in{padding:22px}}
 </style></head><body>
-<div class="topbar"><div class="brand"><div class="mark">📻</div><div><b>Interactive Reading</b><span>Teacher Dashboard Hub</span></div></div>
-<span style="flex:1"></span><span id="who" style="color:#e0f2fe;font-size:14px"></span>
+<div class="topbar"><div class="brand"><div class="mark">📚</div><div><b>Inside the Story</b><span>Teacher Dashboard · Interactive Reading</span></div></div>
+<span style="flex:1"></span><span id="who" style="color:#ccfbf1;font-size:14px"></span>
 <button class="secondary" id="logoutBtn" style="display:none" onclick="logout()">Log out</button></div>
 <main>
-<section class="hero"><img class="bg" src="assets/hero.jpg" alt="Gulf response scene"><div class="shade"></div>
-<div class="in"><h1>Your reading missions, in one place</h1>
-<p>Open a story, share the student link with your class code, then watch results, reports and voice recordings arrive here.</p>
-<div class="people"><img src="assets/engineer.jpg" alt="Engineer Maya"><img src="assets/vet.jpg" alt="Dr Samir"><img src="assets/boy.jpg" alt="Student coordinator">
-<span>Engineer Maya · Dr Samir · your student coordinators</span></div></div></section>
+<section class="hero"><img class="bg" src="assets/dashboard-hero.jpg" alt="English teacher reading storybooks with Middle Eastern students in a school library"><div class="shade"></div>
+<div class="in"><div class="eyebrow">Interactive Reading Project</div><h1>Inside the Story</h1>
+<p>Where English learners step into every story — reading, speaking, deciding and creating — while you follow their progress in one place.</p>
+<div class="people"><span>English Teacher</span><span>Curriculum Designer</span><span>Interactive Reading</span></div></div></section>
 
 <div class="card login-wrap" id="loginCard">
-<div class="side"><img src="assets/engineer.jpg" alt="Engineer Maya in the control room">
-<div class="cap"><b>Welcome back, teacher</b><div style="font-size:13px;color:#bae6fd">Results stay private — only your account can see them.</div></div></div>
+<div class="side"><img src="assets/dashboard-hero.jpg" alt="Teacher and students reading together in a Middle Eastern school library">
+<div class="cap"><b>Inside the Story</b><div style="font-size:13px;color:#ccfbf1">Welcome back, teacher. Results stay private — only your account can see them.</div></div></div>
 <div class="form"><h2>Teacher login</h2>
 <p class="small" id="loginNote">Log in with your teacher account to see submissions, reports and recordings.</p>
 <label class="small"><b>Email</b></label><input id="email" type="email" placeholder="Teacher email" autocomplete="username">
@@ -105,7 +103,7 @@ pre{white-space:pre-wrap;background:#f8fafc;border-radius:12px;padding:12px;font
 <div style="overflow:auto"><table><thead><tr>
 <th>Student</th><th>Story</th><th>Class</th><th>Level</th><th>XP</th><th>Plan / Evidence</th><th>Recording</th><th>Submitted</th><th></th>
 </tr></thead><tbody id="rows"></tbody></table></div>
-<div class="empty" id="empty" style="display:none"><div class="big">📻</div><b>No submissions match.</b><br>
+<div class="empty" id="empty" style="display:none"><div class="big">📚</div><b>No submissions match.</b><br>
 Students press “Send to teacher” on their certificate and their result lands here.</div></section>
 
 <section class="card"><h2>🧹 Weekly cleanup — export first, then delete</h2>
@@ -181,7 +179,7 @@ function render(){renderStats();let list=filtered();
  $("count").textContent=list.length+" of "+rows.length+" submission(s) shown"+(mock?" · demo mode (this device only)":"");
  $("empty").style.display=list.length?"none":"";
  $("rows").innerHTML=list.map(r=>{let a=r.answers||{};return `<tr>
- <td><div class="who-cell"><img src="assets/boy.jpg" alt=""><b>${esc(r.student_name)}</b></div></td>
+ <td><div class="who-cell"><span class="avatar">${esc((r.student_name||"?").trim().charAt(0).toUpperCase())}</span><b>${esc(r.student_name)}</b></div></td>
  <td data-l="Story">${esc(storyTitle(storyOf(r)))}</td><td data-l="Class">${esc(r.class_code)}</td>
  <td data-l="Level"><span class="pill level">${esc(r.mode)}</span></td><td data-l="XP"><b>${r.xp??""}</b></td>
  <td data-l="Plan">${esc(a.plan||"—")}${a.evidence?`<br><span class="small">“${esc(a.evidence)}”</span>`:""}</td>
@@ -195,7 +193,7 @@ async function playRec(id){let r=rows.find(x=>x.id==id);if(!r||!r.recording_path
 function detail(id,audioUrl){let r=rows.find(x=>x.id==id);if(!r)return;let a=r.answers||{};
  document.querySelectorAll(".modal").forEach(m=>m.remove());
  let d=document.createElement("div");d.className="modal";
- d.innerHTML=`<div class="box"><div class="who-cell"><img src="assets/boy.jpg" alt="" style="width:52px;height:52px">
+ d.innerHTML=`<div class="box"><div class="who-cell"><span class="avatar" style="width:52px;height:52px;flex-basis:52px;font-size:22px">${esc((r.student_name||"?").trim().charAt(0).toUpperCase())}</span>
  <div><h2>${esc(r.student_name)}</h2><span class="small">${esc(storyTitle(storyOf(r)))} · ${esc(r.class_code)} · ${new Date(r.created_at).toLocaleString()}</span></div></div>
  <div class="grid2">
  <div class="kv"><b>Level</b>${esc(r.mode)}</div><div class="kv"><b>XP</b>${r.xp??"—"}</div>
