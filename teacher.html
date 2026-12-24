@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher Dashboard — Gulf Spill Radio Reply</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#062033;color:#102a3a}
+header{background:#082f49;color:#fff;padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+main{max-width:1180px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px #0006}
+button{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;background:#f97316;color:#fff;min-height:46px}
+button.secondary{background:#e0f2fe;color:#075985}button.danger{background:#dc2626}button:disabled{opacity:.45}
+input,select{padding:11px;border:2px solid #bae6fd;border-radius:12px;font-size:16px;margin:4px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+th{background:#f0f9ff}.small{font-size:14px;color:#475569}.badge{background:#fef3c7;border:2px solid #f59e0b;border-radius:999px;padding:3px 9px;font-weight:800;font-size:13px}
+.modal{position:fixed;inset:0;background:#041827cc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .box{background:#fff;border-radius:20px;padding:22px;max-width:640px;width:100%;max-height:88vh;overflow:auto}
+pre{white-space:pre-wrap;background:#f8fafc;border-radius:12px;padding:12px}
+@media(max-width:700px){table{font-size:13px}th,td{padding:6px}.hideM{display:none}}
+</style></head><body>
+<header><b>👩‍🏫 Teacher Dashboard</b><span class="small" style="color:#bae6fd">Gulf Spill Radio Reply</span>
+<span style="flex:1"></span><span id="who" class="small" style="color:#fff"></span>
+<button class="secondary" id="logoutBtn" style="display:none" onclick="logout()">Log out</button></header>
+<main>
+<div class="card" id="loginCard"><h2>Teacher login</h2>
+<p class="small" id="loginNote">Log in with the teacher account created in Supabase Authentication.</p>
+<input id="email" type="email" placeholder="Teacher email" autocomplete="username" style="width:min(340px,100%)"><br>
+<input id="password" type="password" placeholder="Password" autocomplete="current-password" style="width:min(340px,100%)"><br><br>
+<button onclick="login()">Log in</button> <span id="loginErr" class="small"></span></div>
+<div id="dash" style="display:none">
+<div class="card"><h2>Student submissions</h2>
+<div class="filters">
+<input id="fSearch" placeholder="Search student…" oninput="renderTable()">
+<select id="fClass" onchange="renderTable()"><option value="">All classes</option></select>
+<select id="fMode" onchange="renderTable()"><option value="">All levels</option><option>Support</option><option>Core</option><option>Challenge</option></select>
+<select id="fWhen" onchange="renderTable()"><option value="all">All time</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="old7">Older than 7 days</option></select>
+<button class="secondary" onclick="load()">↻ Refresh</button>
+</div>
+<p class="small" id="count"></p>
+<div style="overflow:auto"><table><thead><tr>
+<th>Student</th><th>Class</th><th>Level</th><th>XP</th><th class="hideM">Plan / Evidence</th><th>Recording</th><th>Submitted</th><th></th>
+</tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="card"><h2>Weekly cleanup — export first, then delete</h2>
+<p class="small">Exports the currently filtered submissions to CSV, then (after you confirm) deletes those rows <b>and their recordings</b> to free space. The scheduled weekly job does the same automatically for submissions older than 7 days — see <code>supabase/README.md</code>.</p>
+<button onclick="exportCSV(filtered())">⬇️ Export CSV only</button>
+<button class="danger" onclick="exportThenDelete()">⬇️ Export, then delete filtered</button>
+<p class="small" id="cleanStatus"></p></div>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let sb=null,rows=[],mock=false;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function client(){let c=window.SUPABASE_CONFIG||{};
+ let k=c.publishableKey||c.anonKey;if(!c.url||!k||/YOUR_|PLACEHOLDER/.test(c.url+k)||!window.supabase)return null;
+ return window.supabase.createClient(c.url,k)}
+async function init(){sb=client();
+ if(!sb){mock=true;$("loginNote").innerHTML="⚠️ <b>Demo mode</b> — Supabase keys are not added yet, so this shows submissions saved on this device only. Demo password: <b>teacher123</b>. Add keys in <code>supabase-config.js</code> for the real login-protected dashboard.";$("email").style.display="none";return}
+ let {data}=await sb.auth.getSession();if(data.session)showDash(data.session.user)}
+async function login(){let pw=$("password").value;
+ if(mock){if(pw!=="teacher123"){$("loginErr").textContent="Wrong demo password.";return}
+  showDash({email:"demo teacher"});return}
+ let {data,error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:pw});
+ if(error){$("loginErr").textContent=error.message;return}showDash(data.user)}
+async function logout(){if(sb)await sb.auth.signOut();location.reload()}
+function showDash(user){$("loginCard").style.display="none";$("dash").style.display="";$("logoutBtn").style.display="";
+ $("who").textContent=user.email||"";load()}
+async function load(){
+ if(mock){try{rows=JSON.parse(localStorage.getItem("radioReplySubmissions")||"[]")}catch(e){rows=[]}}
+ else{let {data,error}=await sb.from("submissions").select("*").order("created_at",{ascending:false}).limit(1000);
+  if(error){$("count").textContent="Could not load: "+error.message;return}rows=data||[]}
+ let codes=[...new Set(rows.map(r=>r.class_code).filter(Boolean))];
+ $("fClass").innerHTML='<option value="">All classes</option>'+codes.map(c=>`<option>${esc(c)}</option>`).join("");
+ renderTable();weeklyPrompt()}
+function filtered(){let q=$("fSearch").value.toLowerCase(),cl=$("fClass").value,mo=$("fMode").value,wh=$("fWhen").value;
+ let now=Date.now();
+ return rows.filter(r=>{let age=now-new Date(r.created_at);
+  return (!q||(r.student_name||"").toLowerCase().includes(q))&&(!cl||r.class_code==cl)&&(!mo||r.mode==mo)&&
+  (wh=="all"||(wh=="old7"?age>7*864e5:age<(+wh)*864e5))})}
+function renderTable(){let list=filtered();$("count").textContent=list.length+" submission(s)"+(mock?" · demo mode (this device only)":"");
+ $("rows").innerHTML=list.map(r=>{let a=r.answers||{};return `<tr>
+ <td><b>${esc(r.student_name)}</b></td><td>${esc(r.class_code)}</td><td><span class="badge">${esc(r.mode)}</span></td><td>${r.xp??""}</td>
+ <td class="hideM">${esc(a.plan||"")}${a.evidence?"<br><span class=small>"+esc(a.evidence)+"</span>":""}</td>
+ <td>${r.recording_path?`<button class="secondary" onclick="playRec('${r.id}')">▶️ Hear</button>`:"—"}</td>
+ <td>${new Date(r.created_at).toLocaleString()}</td>
+ <td><button class="secondary" onclick="detail('${r.id}')">View</button></td></tr>`}).join("")||
+ '<tr><td colspan="8">No submissions yet. Students press “Send to teacher” on their certificate.</td></tr>'}
+async function playRec(id){let r=rows.find(x=>x.id==id);if(!r||!r.recording_path)return;
+ if(mock){alert("Demo mode: recording stays on the student device until Supabase is connected.");return}
+ let {data,error}=await sb.storage.from("recordings").createSignedUrl(r.recording_path,300);
+ if(error){alert("Could not load recording: "+error.message);return}
+ detail(id,data.signedUrl)}
+function detail(id,audioUrl){let r=rows.find(x=>x.id==id);if(!r)return;let a=r.answers||{};
+ let d=document.createElement("div");d.className="modal";
+ d.innerHTML=`<div class="box"><h2>${esc(r.student_name)} · ${esc(r.class_code)}</h2>
+ <p class="small">${esc(r.mode)} · ${r.xp} XP · ${new Date(r.created_at).toLocaleString()}</p>
+ <p><b>Plan:</b> ${esc(a.plan||"—")}<br><b>Evidence:</b> ${esc(a.evidence||"—")}<br><b>Trade-off:</b> ${esc(a.trade_off||"—")}<br>
+ <b>Hints used:</b> ${a.hints??0} · <b>Attempts:</b> ${esc(JSON.stringify(a.attempts||{}))}</p>
+ <p><b>Report</b></p><pre>${esc(r.report||"(voice only)")}</pre>
+ <p><b>Log</b></p><pre>${esc((a.log||[]).join("\n"))}</pre>
+ ${audioUrl?`<audio controls autoplay src="${audioUrl}" style="width:100%"></audio><br><br>`:""}
+ <button onclick="this.closest('.modal').remove()">Close</button></div>`;
+ d.onclick=e=>{if(e.target==d)d.remove()};document.body.appendChild(d)}
+function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"'}
+function toCSV(list){let head=["student_name","class_code","mode","genre","xp","plan","evidence","trade_off","hints","attempts","report","recording_path","submitted_at"];
+ let lines=[head.join(",")];
+ for(let r of list){let a=r.answers||{};lines.push([r.student_name,r.class_code,r.mode,r.genre,r.xp,a.plan,a.evidence,a.trade_off,a.hints,JSON.stringify(a.attempts||{}),r.report,r.recording_path,r.created_at].map(csvCell).join(","))}
+ return lines.join("\r\n")}
+function exportCSV(list){if(!list.length){alert("Nothing to export.");return false}
+ let a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["\ufeff"+toCSV(list)],{type:"text/csv;charset=utf-8"}));
+ a.download="radio-reply-results-"+new Date().toISOString().slice(0,10)+".csv";a.click();return true}
+async function deleteRows(list){
+ if(mock){let ids=new Set(list.map(r=>r.id));
+  rows=rows.filter(r=>!ids.has(r.id));localStorage.setItem("radioReplySubmissions",JSON.stringify(rows));return}
+ let paths=list.map(r=>r.recording_path).filter(Boolean);
+ if(paths.length){let {error}=await sb.storage.from("recordings").remove(paths);if(error)throw error}
+ let {error}=await sb.from("submissions").delete().in("id",list.map(r=>r.id));if(error)throw error;
+ rows=rows.filter(r=>!list.some(x=>x.id==r.id))}
+async function exportThenDelete(){let list=filtered();
+ if(!list.length){alert("Nothing filtered to export/delete.");return}
+ if(!exportCSV(list))return;
+ if(!confirm("CSV exported. Now permanently delete these "+list.length+" submission(s) AND their recordings to free space?"))return;
+ try{await deleteRows(list);$("cleanStatus").textContent="✅ Exported, then deleted "+list.length+" submission(s) and their recordings.";renderTable()}
+ catch(e){$("cleanStatus").textContent="Delete failed: "+(e.message||e)}}
+function weeklyPrompt(){let old=rows.filter(r=>Date.now()-new Date(r.created_at)>7*864e5);
+ if(old.length)$("cleanStatus").innerHTML="🗓️ "+old.length+" submission(s) are older than 7 days. Filter “Older than 7 days”, then <b>Export, then delete</b> — or let the scheduled weekly job do it automatically."}
+init();
+</script></body></html>
