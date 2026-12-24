@@ -26,7 +26,8 @@ input,textarea,select{width:100%;padding:13px;border:2px solid #bae6fd;border-ra
 .progress{height:13px;background:#e2e8f0;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e,#f97316);transition:.4s}
 .badge{display:inline-block;background:#fef3c7;border:2px solid #f59e0b;border-radius:999px;padding:6px 10px;margin:4px;font-weight:800;font-size:14px}
 .small{font-size:14px;color:#475569}.feedback{padding:14px;border-radius:14px;margin:12px 0;font-weight:700}.good{background:#dcfce7}.try{background:#fee2e2}
-img.scene{width:100%;height:300px;object-fit:cover;object-position:center 40%;border-radius:18px}
+img.scene{width:100%;height:170px;object-fit:cover;object-position:center 38%;border-radius:16px;margin-bottom:6px}
+.replybox{margin:10px 0 2px}.replybox .chat{margin:8px 0}.controls{margin-top:8px}.controls textarea{margin-top:4px}
 .modal{position:fixed;inset:0;background:#041827cc;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
 .modal .box{background:#fff;border-radius:22px;padding:22px;max-width:560px;width:100%;max-height:88vh;overflow:auto}
 .hintbox{background:#ecfeff;border:2px dashed #06b6d4;border-radius:14px;padding:12px;margin:12px 0}
@@ -38,15 +39,16 @@ img.scene{width:100%;height:300px;object-fit:cover;object-position:center 40%;bo
 .flash.flipped .flash-inner{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .face.front{background:linear-gradient(145deg,#075985,#0ea5e9);color:#fff}.face.back{background:#fffbeb;border:3px solid #f59e0b;transform:rotateY(180deg);align-items:flex-start;text-align:left;overflow:auto}
 .face .word{font-size:44px;font-weight:900}.ipa{font-size:22px;opacity:.92}
-.cert{background:url(assets/award.jpg) center/cover;border-radius:22px;padding:56px 34px 34px;text-align:center;box-shadow:0 14px 40px #0007}
-.cert .inner{background:#fffffff2;border-radius:18px;padding:30px 22px;max-width:760px;margin:auto}
-.cert h1{color:#92400e;font-size:40px}.cert .name{font-size:38px;font-weight:900;color:#075985;border-bottom:3px solid #f59e0b;display:inline-block;padding:4px 26px}
-.sig{display:flex;justify-content:space-between;gap:24px;margin-top:34px;text-align:left}.sig div{flex:1;border-top:2px solid #64748b;padding-top:7px}
+.cert{border-radius:22px;padding:44px 34px 36px;text-align:center;box-shadow:0 14px 40px #0007;color:#fff;background:#062033 center/cover;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cert .inner{background:linear-gradient(160deg,rgba(4,24,39,.88),rgba(8,47,73,.82));border:2px solid rgba(245,158,11,.75);border-radius:18px;padding:34px 26px;max-width:760px;margin:auto;box-shadow:0 10px 34px #0009}
+.cert p{font-size:18px;line-height:1.65}.cert .name{font-size:42px;font-weight:900;color:#fde68a;border-bottom:3px solid #f59e0b;display:inline-block;padding:4px 26px;text-shadow:0 2px 10px #000}
+.sig{display:flex;justify-content:center;margin-top:44px}.sig div{min-width:min(320px,80%);border-top:2px solid #fcd34d;padding-top:8px;color:#fff;font-weight:700}
 .modecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.modecards button{height:auto;text-align:left;background:#f0f9ff;color:#102a3a;border:3px solid #bae6fd}
 .modecards button.sel{border-color:#f97316;background:#fff7ed}
 @media(max-width:1024px){main{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}aside .card{margin:0}}
-@media(max-width:640px){main{padding:10px}h1{font-size:31px}.hero{height:290px}.card{padding:15px}.avatar{width:54px;height:54px}img.scene{height:210px}.excerpt{font-size:18px;line-height:1.7;padding:14px}header{gap:6px;padding:8px}header b{font-size:14px}.pill{font-size:11px;padding:4px 7px}header button,header select{padding:8px!important;font-size:13px;min-height:40px}.cert{padding:34px 12px 16px}.cert h1{font-size:30px}.cert .name{font-size:29px}.sig{flex-direction:column;gap:28px}}
-@media print{body{background:#fff}header,aside,.noprint{display:none!important}main{display:block;padding:0}.card{box-shadow:none;padding:0}}
+@media(max-width:640px){main{padding:10px}h1{font-size:31px}.hero{height:290px}.card{padding:15px}.avatar{width:54px;height:54px}img.scene{height:125px}.excerpt{font-size:18px;line-height:1.7;padding:14px}header{gap:6px;padding:8px}header b{font-size:14px}.pill{font-size:11px;padding:4px 7px}header button,header select{padding:8px!important;font-size:13px;min-height:40px}.cert{padding:22px 12px}.cert .inner{padding:24px 14px}.cert .name{font-size:30px}.cert p{font-size:16px}}
+@page{size:A4 landscape;margin:0}
+@media print{body{background:#062033}header,aside,.noprint{display:none!important}main{display:block;padding:0;max-width:none}.card{box-shadow:none;padding:0}.cert{border-radius:0;min-height:100vh;display:flex;align-items:center;justify-content:center}}
 </style></head><body>
 <header><b>📻 Gulf Spill Superheroes</b><span class="pill" id="level"></span><span class="pill" id="xp"></span><span class="pill" id="power"></span>
 <button class="secondary" onclick="if(S.step>0)go(S.step-1)">← Back</button>
@@ -61,12 +63,12 @@ img.scene{width:100%;height:300px;object-fit:cover;object-position:center 40%;bo
 <script>
 const IMG={hero:"assets/hero.jpg",engineer:"assets/engineer.jpg",robot:"assets/robot.jpg",vet:"assets/vet.jpg",boy:"assets/boy.jpg",award:"assets/award.jpg"};
 const GENRES={
- informative:{label:"Informative",role:"Response Coordinator",partner:"Engineer + stakeholder",toolkit:"🧰 Response Toolkit",tools:["Evidence Lens","Radio Voice","Decision Maker","Word Builder","Wildlife Hero"],music:{scale:[261.6,329.6,392,523.3],tempo:2600,wave:"sine"},move:"advise with evidence",proof:"evidence report"},
- fiction:{label:"Fiction",role:"Story Companion",partner:"Main character",toolkit:"🎒 Story Companion Kit",tools:["Clue Finder","Character Voice","Turning-Point Key","Word Builder","Ending Maker"],music:{scale:[293.7,349.2,440,587.3],tempo:3000,wave:"triangle"},move:"choose at a turning point",proof:"ending explained with two clues"},
- biography:{label:"Biography",role:"Interviewer",partner:"Historical figure",toolkit:"🎙️ Interviewer Kit",tools:["Timeline Lens","Question Voice","Turning-Point Key","Word Builder","Fact Checker"],music:{scale:[246.9,311.1,370,493.9],tempo:3200,wave:"sine"},move:"ask about turning points",proof:"timeline + fact/inference"},
- argument:{label:"Argument",role:"Advocate / Judge",partner:"Opponent",toolkit:"⚖️ Advocate Kit",tools:["Evidence Lens","Claim Voice","Rebuttal Shield","Word Builder","Fair Judge"],music:{scale:[220,277.2,329.6,440],tempo:2300,wave:"triangle"},move:"claim, evidence, rebut",proof:"short speech"},
- poetry:{label:"Poetry",role:"Performer",partner:"Poet voice",toolkit:"🎭 Performer Kit",tools:["Image Lens","Echo Voice","Mood Key","Word Builder","Stage Star"],music:{scale:[329.6,392,493.9,659.3],tempo:3400,wave:"sine"},move:"listen, echo, interpret image/mood",proof:"performance + explanation"},
- drama:{label:"Drama",role:"Actor / Director",partner:"Scene partner",toolkit:"🎬 Director Kit",tools:["Script Lens","Stage Voice","Blocking Key","Word Builder","Scene Star"],music:{scale:[261.6,311.1,392,466.2],tempo:2100,wave:"triangle"},move:"voice and movement choices",proof:"performed scene justified from script"}};
+ informative:{label:"Informative",role:"Response Coordinator",partner:"Engineer + stakeholder",toolkit:"🧰 Response Toolkit",tools:["Evidence Lens","Radio Voice","Decision Maker","Word Builder","Wildlife Hero"],music:{scale:[261.6,329.6,392,523.3],tempo:2600,wave:"sine"},cert:"linear-gradient(rgba(6,32,51,.45),rgba(6,32,51,.45)),url(assets/award.jpg) center/cover",move:"advise with evidence",proof:"evidence report"},
+ fiction:{label:"Fiction",role:"Story Companion",partner:"Main character",toolkit:"🎒 Story Companion Kit",tools:["Clue Finder","Character Voice","Turning-Point Key","Word Builder","Ending Maker"],music:{scale:[293.7,349.2,440,587.3],tempo:3000,wave:"triangle"},cert:"linear-gradient(rgba(46,16,101,.5),rgba(6,32,51,.5)),url(assets/hero.jpg) center/cover",move:"choose at a turning point",proof:"ending explained with two clues"},
+ biography:{label:"Biography",role:"Interviewer",partner:"Historical figure",toolkit:"🎙️ Interviewer Kit",tools:["Timeline Lens","Question Voice","Turning-Point Key","Word Builder","Fact Checker"],music:{scale:[246.9,311.1,370,493.9],tempo:3200,wave:"sine"},cert:"linear-gradient(rgba(69,26,3,.5),rgba(6,32,51,.5)),url(assets/award.jpg) center/cover",move:"ask about turning points",proof:"timeline + fact/inference"},
+ argument:{label:"Argument",role:"Advocate / Judge",partner:"Opponent",toolkit:"⚖️ Advocate Kit",tools:["Evidence Lens","Claim Voice","Rebuttal Shield","Word Builder","Fair Judge"],music:{scale:[220,277.2,329.6,440],tempo:2300,wave:"triangle"},cert:"linear-gradient(rgba(76,5,25,.5),rgba(6,32,51,.5)),url(assets/award.jpg) center/cover",move:"claim, evidence, rebut",proof:"short speech"},
+ poetry:{label:"Poetry",role:"Performer",partner:"Poet voice",toolkit:"🎭 Performer Kit",tools:["Image Lens","Echo Voice","Mood Key","Word Builder","Stage Star"],music:{scale:[329.6,392,493.9,659.3],tempo:3400,wave:"sine"},cert:"linear-gradient(rgba(8,47,73,.45),rgba(88,28,135,.45)),url(assets/hero.jpg) center/cover",move:"listen, echo, interpret image/mood",proof:"performance + explanation"},
+ drama:{label:"Drama",role:"Actor / Director",partner:"Scene partner",toolkit:"🎬 Director Kit",tools:["Script Lens","Stage Voice","Blocking Key","Word Builder","Scene Star"],music:{scale:[261.6,311.1,392,466.2],tempo:2100,wave:"triangle"},cert:"linear-gradient(rgba(69,10,10,.5),rgba(6,32,51,.5)),url(assets/award.jpg) center/cover",move:"voice and movement choices",proof:"performed scene justified from script"}};
 const VOCAB={
 survivors:{ipa:"/sərˈvaɪ.vərz/",def:"people who stayed alive after danger",syn:"the living",ant:"victims",ex:"Boats carried survivors to safety."},
 function:{ipa:"/ˈfʌŋk.ʃən/",def:"a person's special job or purpose",syn:"role, job",ant:"—",ex:"Each scientist had a different function."},
@@ -126,6 +128,7 @@ function renderSide(){$("xp").textContent=S.xp+" XP";$("power").textContent="⚡
  $("toolkit").innerHTML=S.tools.length?S.tools.map(t=>`<span class="badge">${esc(t)}</span>`).join(""):'<span class="small">Earn tools with evidence and words — never by guessing fast.</span>'}
 function setMode(m){S.mode=m;save();render()}
 function chat(img,name,text,id,voiceFile){return `<div class="chat" id="${id||''}"><img class="avatar" alt="" src="${img}"><div class="bubble"><b>${name}</b> <span class="wave">)))</span><p>${text}</p>${voiceFile?`<button class="secondary" onclick="playVoice('${voiceFile}',this.closest('.chat'))">↻ Hear again</button>`:''}</div></div>`}
+function myPlaceholder(text){return `<div class="chat me"><img class="avatar" alt="You" src="${IMG.boy}"><div class="bubble"><b>${esc(S.name||"You")} · Coordinator</b><p>${esc(text)}</p></div></div>`}
 function myBubble(text){return `<div class="chat me"><img class="avatar" alt="You" src="${IMG.boy}"><div class="bubble"><b>${esc(S.name||"You")} · Coordinator</b><p>${esc(text)}</p></div></div>`}
 function vocabify(t){for(let w in VOCAB)t=t.replace(new RegExp("\\b"+w+"\\b","gi"),m=>`<span class="vocab" onclick="showWord('${w}')">${m}</span>`);return t}
 function highlightClues(t){if(S.mode!="Support")return t;return t.replace(/(more than a mile below|too deep for divers|nearly three months|different function|kept leaking|photos from aircraft|photographs from aircraft|working as a group)/gi,'<mark class="clue">$1</mark>')}
@@ -136,7 +139,7 @@ function showWord(w){let v=VOCAB[w];log("Word: "+w);awardOnce("word-"+w,5);
  showModal("🔤 Flashcard",`<div class="flash" id="flash"><div class="flash-inner">
  <div class="face front"><div class="word">${w}</div><div class="ipa">${v.ipa}</div><p>Tap the card to flip it.</p></div>
  <div class="face back"><p><b>Meaning:</b> ${v.def}</p><p><b>Synonym:</b> ${v.syn}</p><p><b>Antonym:</b> ${v.ant}</p><p><b>In the story:</b> ${v.ex}</p></div>
- </div></div><br><button class="secondary" onclick="event.stopPropagation();playVoice('word-${w}')">🔊 Pronunciation</button>
+ </div></div><br><button class="secondary" onclick="event.stopPropagation();playVoice('word-${w}')">🔊 Hear word + meaning</button>
  <button class="secondary" onclick="document.getElementById('flash').classList.toggle('flipped')">🔄 Flip card</button>`);
  let f=$("flash");if(f)f.onclick=()=>f.classList.toggle("flipped");playVoice("word-"+w)}
 function go(n){document.querySelectorAll(".modal").forEach(m=>m.remove());stopVoice();S.step=n;save();render();scrollTo(0,0);afterRender()}
@@ -170,12 +173,13 @@ ${chat(IMG.engineer,"Engineer Maya","Coordinator, what is your first plan: send 
 ${S.mode=="Support"?'<div class="frame">Sentence frame: My plan is to send ___ because the well is ___.</div><div class="hintbox">💡 Clue from Page 2: the well was <mark class="clue">more than a mile below</mark> and <mark class="clue">too deep for divers</mark>.</div>':S.mode=="Core"?'<div class="frame">Starter: My plan is… because the text says…</div>':''}
 <div class="grid"><button class="choice" onclick="plan('Send divers down to fix the well.')">🤿 Send divers down</button>
 <button class="choice" onclick="plan('Send robots with artificial arms.')">🤖 Send robots with artificial arms</button></div>
-<textarea id="typed" placeholder="Or type your reply to Maya..."></textarea>
+<div class="replybox" id="myreply">${myPlaceholder("Your reply will appear here. Choose above, or type / speak below.")}</div>
+<div class="controls"><textarea id="typed" placeholder="Or type your reply to Maya..."></textarea>
 <button class="secondary" onclick="plan(document.getElementById('typed').value)">Send typed reply</button>
 <button class="secondary" id="recBtn" onclick="recordReply(this)">🎙️ Speak reply</button>
 <button class="secondary" id="hearBtn" style="display:none" onclick="playRec()">▶️ Hear myself</button>
 <button class="secondary" onclick="recognize('typed')">🗣️ Speech to text</button>
-<p id="rec" class="small"></p><div id="myreply"></div><div id="fb"></div></div>`;
+<p id="rec" class="small"></p></div><div id="fb"></div></div>`;
 else if(S.step==4){let extra=S.mode=="Challenge"?["Robots had tools, and the well was broken.","The robots were artificial, so they could swim fast."]:[];
  let choices=["It was too deep for divers, so robots with artificial arms and tools did the work.","Firefighters and the US Coast Guard fought the fire.","Scientists each had a different function."].concat(extra);
  if(S.mode=="Support")choices=choices.slice(0,2);
@@ -194,11 +198,14 @@ ${S.mode=="Support"?'<div class="frame">Frame: I choose ___ because ___ and ___.
 <button class="choice" onclick="trade('speed')">⚡ Fastest repair<br><span class="small">Risk: oil spreads toward animals while you work.</span></button>
 <button class="choice" onclick="trade('balanced')">🧭 Balanced plan<br><span class="small">Robot repairs + boats place barriers for wildlife. Slower, safer.</span></button>
 <button class="choice" onclick="trade('wildlife')">🐢 Wildlife first<br><span class="small">Protect animals first. Risk: leak continues longer.</span></button></div><div id="fb"></div></div>`;
-else if(S.step==6)a.innerHTML=`<div class="card"><h2>🔤 Word Power Flashcards</h2><p>Tap any word to flip its flashcard. Then use the words — do not just match meanings.</p>
+else if(S.step==6)a.innerHTML=`<div class="card"><h2>🔤 Word Power Flashcards</h2><p>Tap any word to flip its flashcard and hear the word with its meaning. Then answer all 6 word tasks — use the words, do not just match meanings.</p>
 <div>${Object.keys(VOCAB).map(w=>`<button class="ghost" style="margin:3px" onclick="showWord('${w}')">${w}</button>`).join("")}</div>
 <h3>1. The robot arms were ___ because people made them.</h3><div class="grid">${["artificial","flexible","dedicated"].slice(0,S.mode=="Support"?2:3).map(w=>`<button class="choice" onclick="wordAns('${w}','artificial',this)">${w}</button>`).join("")}</div>
 <h3>2. Teams must ___ when each group has a different function.</h3><div class="grid">${["collaborate","mimic","survivors"].slice(0,S.mode=="Support"?2:3).map(w=>`<button class="choice" onclick="wordAns('${w}','collaborate',this)">${w}</button>`).join("")}</div>
-<h3>3. Write your own radio sentence with <b>obstacle</b>.</h3>
+<h3>3. SWORD could change its size and speed, so it was ___.</h3><div class="grid">${["flexible","artificial","dedicated"].slice(0,S.mode=="Support"?2:3).map(w=>`<button class="choice" onclick="wordAns('${w}','flexible',this)">${w}</button>`).join("")}</div>
+<h3>4. The vets gave lots of time and effort to save animals. They were ___.</h3><div class="grid">${["dedicated","flexible","survivors"].slice(0,S.mode=="Support"?2:3).map(w=>`<button class="choice" onclick="wordAns('${w}','dedicated',this)">${w}</button>`).join("")}</div>
+<h3>5. To copy something, like SWORD copied a pool skimmer, is to ___ it.</h3><div class="grid">${["mimic","collaborate","function"].slice(0,S.mode=="Support"?2:3).map(w=>`<button class="choice" onclick="wordAns('${w}','mimic',this)">${w}</button>`).join("")}</div>
+<h3>6. Write your own radio sentence with <b>obstacle</b>.</h3>
 ${S.mode=="Support"?'<div class="frame">Frame: ___ was an obstacle because ___.</div>':''}
 <textarea id="own" placeholder="Storms were an obstacle because..."></textarea><button onclick="ownWord()">Send sentence</button><div id="fb"></div>
 <button id="next" disabled onclick="go(7)">Hear the second voice →</button></div>`;
@@ -207,7 +214,8 @@ ${chat(IMG.vet,"Dr Samir","Coordinator, pelicans and turtles are covered in oil.
 ${S.mode=="Support"?'<div class="frame">Frame: We will ___ and ___ at the same time.</div>':''}
 <div class="grid"><button class="choice" onclick="second('good',this)">Send dedicated vets and protect habitats while robots repair the well.</button>
 <button class="choice" onclick="second('weak',this)">Ignore animals until the well is fixed.</button>
-${S.mode=="Support"?"":'<button class="choice" onclick="second(\'mid\',this)">Only clean animals, and stop the repair.</button>'}</div><div id="fb"></div></div>`;
+${S.mode=="Support"?"":'<button class="choice" onclick="second(\'mid\',this)">Only clean animals, and stop the repair.</button>'}</div>
+<div class="replybox" id="myreply">${myPlaceholder("Your reply to Dr Samir will appear here.")}</div><div id="fb"></div></div>`;
 else if(S.step==8){let choices=["They helped leaders decide where help was needed most","They cleaned the oil by themselves","They proved storms never happened"];
  if(S.mode=="Challenge")choices.push("They showed exactly where every animal was.");
  if(S.mode=="Support")choices=choices.slice(0,2);
@@ -220,25 +228,24 @@ else if(S.step==8){let choices=["They helped leaders decide where help was neede
 else if(S.step==9)a.innerHTML=`<div class="card"><h2>🎙️ Oral Report</h2>
 ${chat(IMG.engineer,"Engineer Maya",`Final report, Coordinator ${esc(S.name)}. Give your plan, your evidence, and what it means. About 20 seconds. You can do this.`,"chat-maya","maya-final")}
 <p><b>${S.mode=="Support"?"Frame: My plan is ___. The text says ___. This means ___.":S.mode=="Challenge"?"No frame. Claim + evidence + implication + trade-off.":"Starter: My plan is… because the text says…"}</b></p>
-<textarea id="report" placeholder="Write or dictate your report...">${esc(S.report)}</textarea>
+<div class="replybox" id="myreply">${myPlaceholder("Your final report to Maya will appear here.")}</div>
+<div class="controls"><textarea id="report" placeholder="Write or dictate your report..." oninput="document.getElementById('myreply').innerHTML=myBubble(this.value||'Your final report to Maya will appear here.')">${esc(S.report)}</textarea>
 <button class="secondary" id="recBtn" onclick="recordReport(this)">🎙️ Record / speak</button>
 <button class="secondary" id="hearBtn" style="display:none" onclick="playRec()">▶️ Hear myself</button>
 <button class="secondary" onclick="recognize('report')">🗣️ Speech to text</button> <span id="rec" class="small"></span><br><br>
-<button onclick="finish()">Send final report 🏅</button></div>`;
-else a.innerHTML=`<div class="cert"><div class="inner">
-<p style="letter-spacing:3px;font-weight:900;color:#92400e">CERTIFICATE OF ACHIEVEMENT</p>
-<h1>🏅 Hero Coordinator Award</h1><p>This certificate is proudly presented to</p>
+<button onclick="finish()">Send final report 🏅</button></div></div>`;
+else a.innerHTML=`<div class="cert" style="background:${GENRES[S.genre].cert}"><div class="inner">
+<p>This certificate is proudly presented to</p>
 <div class="name">${esc(S.name||"Hero")}</div>
 <p>for reading with courage, proving ideas with evidence,<br>protecting wildlife, and speaking like a true hero coordinator.</p>
 <p><b>You did it! Great readers ask questions, find clues, and never give up.</b><br>Keep reading. Keep thinking. The next story needs a hero like you.</p>
-<p><b>${S.xp} XP · Level ${1+Math.floor(S.xp/60)} · ${S.mode} path</b></p>
-<div class="sig"><div>Teacher signature</div><div>Date: ${new Date().toLocaleDateString("en-GB")}</div></div>
+<div class="sig"><div>Teacher signature</div></div>
 </div></div><br><div class="noprint" style="text-align:center">
 <button onclick="window.print()">🖨️ Print certificate</button>
 <button class="secondary" onclick="exportRecord()">Teacher record</button>
 <button class="ghost" onclick="resetAll()">Play again</button></div>`;
 shuffleGrids()}
-function afterRender(){if(S.muted)return;
+function afterRender(){if(S.step==6)checkWords();if(S.muted)return;
  if(S.step==1)autoSpeak([["maya-brief","chat-maya"],["samir-brief","chat-samir"]]);
  else if(S.step==3)autoSpeak([["maya-plan","chat-maya"]]);
  else if(S.step==4)autoSpeak([["maya-prove","chat-maya"]]);
@@ -277,8 +284,8 @@ function wordAns(w,ok,b){attempt("vocab");if(w==ok){awardOnce("wq-"+ok,10);log("
 function ownWord(){let t=$("own").value;if(t.toLowerCase().includes("obstacle")&&t.length>20){awardOnce("wq-own",15,"Word Builder");log("My sentence: "+t);sfx("good");checkWords()}
  else{sfx("bad");showModal("Word Power","Use <b>obstacle</b> in a full sentence, with because.")}}
 function checkWords(){let done=Object.keys(S.done).filter(k=>k.startsWith("wq")).length;let n=$("next");
- if(done>=3){if(awardOnce("wordpower",0)){S.power++;sfx("power")}save();feedback("fb",true,"✅ Word Power complete. +1 power-up.");if(n)n.disabled=false}}
-function second(k,b){attempt("second");if(k=="good"){awardOnce("second",20,"Wildlife Hero");save();log("Protected wildlife and repair together");b.classList.add("sel");
+ if(done>=6){if(awardOnce("wordpower",0)){S.power++;sfx("power")}save();feedback("fb",true,"✅ Word Power complete: 6 of 6. +1 power-up.");if(n)n.disabled=false}else if(done>0)feedback("fb",true,"✅ Word tasks done: "+done+" of 6. Keep going!")}
+function second(k,b){attempt("second");let mr=$("myreply");if(mr)mr.innerHTML=myBubble(b.textContent.trim());if(k=="good"){awardOnce("second",20,"Wildlife Hero");save();log("Protected wildlife and repair together");b.classList.add("sel");
   feedback("fb",true,"Dr Samir: “That is working as a group. Each function matters.”");
   $("fb").innerHTML+=`<button onclick="go(8)">Boss challenge →</button>`}
  else{b.classList.add("wrong");feedback("fb",false,"Dr Samir: “A hero plan cannot leave one team behind. Try a plan where groups collaborate.”")}}
@@ -295,7 +302,7 @@ async function recordInto(el,btn){ensureCtx();if(recorder&&recorder.state=="reco
   recorder.onstop=()=>{clearTimeout(recTimer);recUrl=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType||"audio/webm"}));
    el.textContent="✅ Recorded. Press Hear myself, or record again.";if(btn)btn.textContent="🎙️ Record again";
    let h=$("hearBtn");if(h)h.style.display="";recStream.getTracks().forEach(t=>t.stop());sfx("good");
-   let mr=$("myreply");if(mr)mr.innerHTML=myBubble("🎙️ Voice reply sent to Maya.")};
+   let mr=$("myreply");if(mr)mr.innerHTML=myBubble("🎙️ Voice reply recorded.")};
   recorder.start();el.textContent="🔴 Recording… tap the button again to stop.";if(btn)btn.textContent="⏹️ Stop recording";
   recTimer=setTimeout(()=>{if(recorder&&recorder.state=="recording")recorder.stop()},45000)}
  catch(e){el.textContent="🎙️ Microphone is not available or not allowed here. Speak aloud to your teacher or a partner, or type. You can still finish."}}
