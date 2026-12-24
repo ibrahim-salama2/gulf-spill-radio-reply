@@ -1,128 +1,240 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Teacher Dashboard — Gulf Spill Radio Reply</title>
+<title>Teacher Dashboard — Interactive Reading</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#062033;color:#102a3a}
-header{background:#082f49;color:#fff;padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-main{max-width:1180px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px #0006}
-button{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;background:#f97316;color:#fff;min-height:46px}
-button.secondary{background:#e0f2fe;color:#075985}button.danger{background:#dc2626}button:disabled{opacity:.45}
-input,select{padding:11px;border:2px solid #bae6fd;border-radius:12px;font-size:16px;margin:4px}
-.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
-th{background:#f0f9ff}.small{font-size:14px;color:#475569}.badge{background:#fef3c7;border:2px solid #f59e0b;border-radius:999px;padding:3px 9px;font-weight:800;font-size:13px}
+:root{--ink:#0b2a3d;--deep:#062033;--sea:#075985;--sky:#e0f2fe;--sand:#fef3c7;--gold:#f59e0b;--orange:#f97316;--line:#dbeafe;--mut:#526b7a;--ok:#047857;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,#062033 0,#0a3550 340px,#eef6fb 341px);color:var(--ink);min-height:100vh}
+a{color:var(--sea);font-weight:700}button{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;background:var(--orange);color:#fff;min-height:46px;font-size:15px}
+button.secondary{background:var(--sky);color:#075985}button.ghost{background:#fff;color:var(--sea);border:2px solid var(--line)}button.danger{background:var(--bad)}button:disabled{opacity:.45;cursor:default}
+input,select{min-width:0;width:100%;padding:11px 12px;border:2px solid #bae6fd;border-radius:12px;font-size:16px;background:#fff;color:var(--ink);min-height:46px}
+.topbar{max-width:1240px;margin:auto;padding:16px 18px 0;display:flex;gap:12px;align-items:center;color:#fff;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.brand .mark{width:48px;height:48px;border-radius:14px;background:#ffffff22;border:1px solid #ffffff44;display:grid;place-items:center;font-size:26px}
+.brand b{font-size:20px;display:block}.brand span{color:#bae6fd;font-size:13px}
+main{max-width:1240px;margin:auto;padding:16px 18px 40px}
+.hero{position:relative;border-radius:24px;overflow:hidden;color:#fff;margin:14px 0;box-shadow:0 18px 44px #0007;min-height:230px;display:flex;align-items:flex-end}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,#041827e8 0,#041827b8 52%,#04182733 100%)}
+.hero .in{position:relative;padding:26px;max-width:720px}.hero h1{margin:0 0 8px;font-size:clamp(28px,4.5vw,44px);line-height:1.05}
+.hero p{margin:0;color:#e0f2fe;font-size:16px;line-height:1.5}
+.people{display:flex;gap:8px;margin-top:16px;align-items:center}.people img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.people span{font-size:13px;color:#e0f2fe}
+.card{background:#fff;border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px #06203322}
+.card h2{margin:0 0 6px;font-size:21px}.small{font-size:14px;color:var(--mut);line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.stat{background:#fff;border-radius:18px;padding:16px;box-shadow:0 10px 30px #06203322;border-top:5px solid var(--sea)}
+.stat:nth-child(2){border-color:var(--gold)}.stat:nth-child(3){border-color:var(--ok)}.stat:nth-child(4){border-color:var(--orange)}.stat:nth-child(5){border-color:#7c3aed}.stat:nth-child(6){border-color:var(--bad)}
+.stat b{font-size:30px;display:block;line-height:1}.stat span{font-size:13px;color:var(--mut);font-weight:700}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.story{border:2px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.story img{width:100%;height:150px;object-fit:cover}.story .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.story h3{margin:0;font-size:18px}.story .meta{font-size:13px;color:var(--mut);line-height:1.6}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-weight:800;font-size:12px;background:#dcfce7;color:#166534}
+.pill.soon{background:var(--sand);color:#92400e}.pill.code{background:#082f49;color:#fff;letter-spacing:1px}
+.pill.level{background:var(--sand);border:1px solid var(--gold);color:#92400e}
+.story .links{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}.story .links a,.story .links button{flex:1;text-align:center;text-decoration:none;border-radius:12px;padding:11px 8px;font-weight:800;font-size:14px;min-height:44px}
+.story .links a{background:var(--orange);color:#fff}.story .links a.alt{background:var(--sky);color:#075985}
+.soonbox{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#0a3550,#075985);color:#bae6fd;font-size:44px}
+.filters>*{min-width:0}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:8px;margin:12px 0}
+.banner{display:none;background:#fff7ed;border:2px solid #fdba74;border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.banner.show{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.banner b{color:#9a3412}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+th{background:#f0f9ff;font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--sea)}
+tr:hover td{background:#f8fcff}.who-cell{display:flex;gap:10px;align-items:center}.who-cell img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.empty{text-align:center;padding:34px 16px;color:var(--mut)}.empty .big{font-size:40px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .modal{position:fixed;inset:0;background:#041827cc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
-.modal .box{background:#fff;border-radius:20px;padding:22px;max-width:640px;width:100%;max-height:88vh;overflow:auto}
-pre{white-space:pre-wrap;background:#f8fafc;border-radius:12px;padding:12px}
-@media(max-width:700px){table{font-size:13px}th,td{padding:6px}.hideM{display:none}}
+.modal .box{background:#fff;border-radius:22px;padding:24px;max-width:680px;width:100%;max-height:90vh;overflow:auto}
+.modal h2{margin:0 0 4px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.kv{background:#f0f9ff;border-radius:14px;padding:12px}.kv b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--sea);margin-bottom:4px}
+pre{white-space:pre-wrap;background:#f8fafc;border-radius:12px;padding:12px;font-family:inherit;font-size:14px;line-height:1.55}
+.login-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:0;padding:0;overflow:hidden}
+.login-wrap .side{position:relative;min-height:340px}.login-wrap .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.login-wrap .side .cap{position:absolute;left:0;right:0;bottom:0;padding:20px;color:#fff;background:linear-gradient(transparent,#041827e6)}
+.login-wrap .form{padding:28px}.login-wrap input{width:100%;margin:6px 0 12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#082f49;color:#fff;padding:13px 20px;border-radius:14px;font-weight:700;box-shadow:0 14px 34px #0008;transition:.3s;z-index:80;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+@media(max-width:1020px){.stats{grid-template-columns:repeat(3,1fr)}.stories{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:700px){main{padding:12px 12px 32px}.stats{grid-template-columns:1fr 1fr}.stories{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}
+ .login-wrap{grid-template-columns:1fr}.login-wrap .side{min-height:190px}.grid2{grid-template-columns:1fr}
+ table,thead,tbody,tr,td{display:block}thead{display:none}tr{border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:12px;background:#fff}
+ td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:14px}td::before{content:attr(data-l);font-weight:800;color:var(--sea);font-size:12px;text-transform:uppercase;padding-top:3px}
+ td:first-child::before{display:none}.hero .in{padding:20px}}
 </style></head><body>
-<header><b>👩‍🏫 Teacher Dashboard</b><span class="small" style="color:#bae6fd">Gulf Spill Radio Reply</span>
-<span style="flex:1"></span><span id="who" class="small" style="color:#fff"></span>
-<button class="secondary" id="logoutBtn" style="display:none" onclick="logout()">Log out</button></header>
+<div class="topbar"><div class="brand"><div class="mark">📻</div><div><b>Interactive Reading</b><span>Teacher Dashboard Hub</span></div></div>
+<span style="flex:1"></span><span id="who" style="color:#e0f2fe;font-size:14px"></span>
+<button class="secondary" id="logoutBtn" style="display:none" onclick="logout()">Log out</button></div>
 <main>
-<div class="card" id="loginCard"><h2>Teacher login</h2>
-<p class="small" id="loginNote">Log in with the teacher account created in Supabase Authentication.</p>
-<input id="email" type="email" placeholder="Teacher email" autocomplete="username" style="width:min(340px,100%)"><br>
-<input id="password" type="password" placeholder="Password" autocomplete="current-password" style="width:min(340px,100%)"><br><br>
-<button onclick="login()">Log in</button> <span id="loginErr" class="small"></span></div>
+<section class="hero"><img class="bg" src="assets/hero.jpg" alt="Gulf response scene"><div class="shade"></div>
+<div class="in"><h1>Your reading missions, in one place</h1>
+<p>Open a story, share the student link with your class code, then watch results, reports and voice recordings arrive here.</p>
+<div class="people"><img src="assets/engineer.jpg" alt="Engineer Maya"><img src="assets/vet.jpg" alt="Dr Samir"><img src="assets/boy.jpg" alt="Student coordinator">
+<span>Engineer Maya · Dr Samir · your student coordinators</span></div></div></section>
+
+<div class="card login-wrap" id="loginCard">
+<div class="side"><img src="assets/engineer.jpg" alt="Engineer Maya in the control room">
+<div class="cap"><b>Welcome back, teacher</b><div style="font-size:13px;color:#bae6fd">Results stay private — only your account can see them.</div></div></div>
+<div class="form"><h2>Teacher login</h2>
+<p class="small" id="loginNote">Log in with your teacher account to see submissions, reports and recordings.</p>
+<label class="small"><b>Email</b></label><input id="email" type="email" placeholder="Teacher email" autocomplete="username">
+<label class="small"><b>Password</b></label><input id="password" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()">
+<button onclick="login()" style="width:100%">Log in to dashboard</button>
+<p class="small" id="loginErr" style="color:var(--bad)"></p></div></div>
+
 <div id="dash" style="display:none">
-<div class="card"><h2>Student submissions</h2>
-<div class="filters">
-<input id="fSearch" placeholder="Search student…" oninput="renderTable()">
-<select id="fClass" onchange="renderTable()"><option value="">All classes</option></select>
-<select id="fMode" onchange="renderTable()"><option value="">All levels</option><option>Support</option><option>Core</option><option>Challenge</option></select>
-<select id="fWhen" onchange="renderTable()"><option value="all">All time</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="old7">Older than 7 days</option></select>
-<button class="secondary" onclick="load()">↻ Refresh</button>
-</div>
+<div class="banner" id="weeklyBanner"><span style="font-size:26px">🗓️</span>
+<div style="flex:1"><b>Weekly cleanup is due.</b> <span id="weeklyText"></span><br>
+<span class="small">Export first, then delete — recordings are removed too, so space stays free.</span></div>
+<button class="danger" onclick="cleanupOld()">Export, then delete old</button></div>
+
+<section class="stats" id="stats"></section>
+
+<section class="card"><h2>📚 Story library</h2>
+<p class="small">Every story gets its own student link. New stories join this hub with the same dashboard, class code and weekly cleanup.</p>
+<div class="stories" id="stories"></div></section>
+
+<section class="card"><h2>🎓 Student submissions</h2>
 <p class="small" id="count"></p>
+<div class="filters">
+<input id="fSearch" placeholder="🔎 Search student…" oninput="render()">
+<select id="fStory" onchange="render()"><option value="">All stories</option></select>
+<select id="fClass" onchange="render()"><option value="">All classes</option></select>
+<select id="fMode" onchange="render()"><option value="">All levels</option><option>Support</option><option>Core</option><option>Challenge</option></select>
+<select id="fWhen" onchange="render()"><option value="all">All time</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="old7">Older than 7 days</option></select>
+<button class="secondary" onclick="load()">↻ Refresh</button></div>
 <div style="overflow:auto"><table><thead><tr>
-<th>Student</th><th>Class</th><th>Level</th><th>XP</th><th class="hideM">Plan / Evidence</th><th>Recording</th><th>Submitted</th><th></th>
-</tr></thead><tbody id="rows"></tbody></table></div></div>
-<div class="card"><h2>Weekly cleanup — export first, then delete</h2>
-<p class="small">Exports the currently filtered submissions to CSV, then (after you confirm) deletes those rows <b>and their recordings</b> to free space. The scheduled weekly job does the same automatically for submissions older than 7 days — see <code>supabase/README.md</code>.</p>
-<button onclick="exportCSV(filtered())">⬇️ Export CSV only</button>
-<button class="danger" onclick="exportThenDelete()">⬇️ Export, then delete filtered</button>
-<p class="small" id="cleanStatus"></p></div>
+<th>Student</th><th>Story</th><th>Class</th><th>Level</th><th>XP</th><th>Plan / Evidence</th><th>Recording</th><th>Submitted</th><th></th>
+</tr></thead><tbody id="rows"></tbody></table></div>
+<div class="empty" id="empty" style="display:none"><div class="big">📻</div><b>No submissions match.</b><br>
+Students press “Send to teacher” on their certificate and their result lands here.</div></section>
+
+<section class="card"><h2>🧹 Weekly cleanup — export first, then delete</h2>
+<p class="small">Exports the currently filtered submissions to CSV, then — only after you confirm — deletes those rows <b>and their recordings</b> to free space.
+The scheduled weekly job does the same automatically for submissions older than 7 days.</p>
+<div class="actions"><button onclick="exportCSV(filtered())">⬇️ Export CSV only</button>
+<button class="danger" onclick="exportThenDelete(filtered())">⬇️ Export, then delete filtered</button></div>
+<p class="small" id="cleanStatus"></p></section>
 </div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div class="toast" id="toast"></div>
+<script src="assets/supabase.js"></script>
 <script src="supabase-config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+const STUDENT_URL="https://ibrahim-salama2.github.io/gulf-spill-radio-reply/";
+const TEACHER_URL=STUDENT_URL+"teacher.html";
+const STORIES=[
+ {id:"gulf-spill",title:"Gulf Spill Superheroes",sub:"Water Station: Radio Reply · Grade 5",img:"assets/hero.jpg",live:true,code:"HEROES",student:STUDENT_URL,teacher:TEACHER_URL,
+  note:"Evidence, inference, a trade-off decision and a voice report with Engineer Maya and Dr Samir."},
+ {id:"next-1",title:"Next story",sub:"Same fixed project, new story",live:false,note:"Send the new story and it is built with the same design, voices, levels and dashboard."},
+ {id:"next-2",title:"Story after that",sub:"Fiction · biography · argument · poetry · drama",live:false,note:"The toolkit, music and certificate adapt to the genre. Each story keeps its own link."}];
 let sb=null,rows=[],mock=false;
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function client(){let c=window.SUPABASE_CONFIG||{};
- let k=c.publishableKey||c.anonKey;if(!c.url||!k||/YOUR_|PLACEHOLDER/.test(c.url+k)||!window.supabase)return null;
+function storyOf(r){let a=r.answers||{};return a.story||r.story||"gulf-spill"}
+function storyTitle(id){let s=STORIES.find(x=>x.id==id);return s?s.title:id}
+function toast(m){let t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
+async function copyText(t,label){try{await navigator.clipboard.writeText(t);toast(label+" copied ✅")}catch(e){prompt("Copy this link:",t)}}
+function client(){let c=window.SUPABASE_CONFIG||{};let k=c.publishableKey||c.anonKey;
+ if(!c.url||!k||/YOUR_|PLACEHOLDER/.test(c.url+k)||!window.supabase)return null;
  return window.supabase.createClient(c.url,k)}
-async function init(){sb=client();
- if(!sb){mock=true;$("loginNote").innerHTML="⚠️ <b>Demo mode</b> — Supabase keys are not added yet, so this shows submissions saved on this device only. Demo password: <b>teacher123</b>. Add keys in <code>supabase-config.js</code> for the real login-protected dashboard.";$("email").style.display="none";return}
+async function init(){sb=client();renderStories();
+ if(!sb){mock=true;$("loginNote").innerHTML="⚠️ <b>Demo mode</b> — showing submissions saved on this device only. Demo password: <b>teacher123</b>.";$("email").style.display="none";return}
  let {data}=await sb.auth.getSession();if(data.session)showDash(data.session.user)}
 async function login(){let pw=$("password").value;
- if(mock){if(pw!=="teacher123"){$("loginErr").textContent="Wrong demo password.";return}
-  showDash({email:"demo teacher"});return}
+ if(mock){if(pw!=="teacher123"){$("loginErr").textContent="Wrong demo password.";return}showDash({email:"demo teacher"});return}
  let {data,error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:pw});
  if(error){$("loginErr").textContent=error.message;return}showDash(data.user)}
 async function logout(){if(sb)await sb.auth.signOut();location.reload()}
 function showDash(user){$("loginCard").style.display="none";$("dash").style.display="";$("logoutBtn").style.display="";
  $("who").textContent=user.email||"";load()}
+function renderStories(){$("stories").innerHTML=STORIES.map(s=>`<article class="story">
+ ${s.live?`<img src="${s.img}" alt="${esc(s.title)}">`:`<div class="soonbox">📖</div>`}
+ <div class="body"><div><span class="pill ${s.live?"":"soon"}">${s.live?"● Live now":"Coming soon"}</span>
+ ${s.code?` <span class="pill code">Class code: ${s.code}</span>`:""}</div>
+ <h3>${esc(s.title)}</h3><div class="meta"><b>${esc(s.sub)}</b><br>${esc(s.note)}</div>
+ ${s.live?`<div class="links"><a href="${s.student}" target="_blank" rel="noopener">Student link ↗</a>
+ <a class="alt" href="${s.teacher}">Teacher link</a></div>
+ <div class="links"><button class="ghost" onclick="copyText('${s.student}','Student link')">Copy student link</button>
+ <button class="ghost" onclick="copyText('${s.code}','Class code')">Copy code</button></div>`
+ :`<div class="links"><button class="ghost" disabled>Link appears when the story is built</button></div>`}
+ </div></article>`).join("")}
 async function load(){
  if(mock){try{rows=JSON.parse(localStorage.getItem("radioReplySubmissions")||"[]")}catch(e){rows=[]}}
  else{let {data,error}=await sb.from("submissions").select("*").order("created_at",{ascending:false}).limit(1000);
   if(error){$("count").textContent="Could not load: "+error.message;return}rows=data||[]}
- let codes=[...new Set(rows.map(r=>r.class_code).filter(Boolean))];
- $("fClass").innerHTML='<option value="">All classes</option>'+codes.map(c=>`<option>${esc(c)}</option>`).join("");
- renderTable();weeklyPrompt()}
-function filtered(){let q=$("fSearch").value.toLowerCase(),cl=$("fClass").value,mo=$("fMode").value,wh=$("fWhen").value;
- let now=Date.now();
+ fillFilter("fClass",[...new Set(rows.map(r=>r.class_code).filter(Boolean))],"All classes");
+ fillFilter("fStory",[...new Set(rows.map(storyOf))],"All stories",storyTitle);
+ render();weeklyPrompt()}
+function fillFilter(id,vals,all,label){let el=$(id),cur=el.value;
+ el.innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(label?label(v):v)}</option>`).join("");
+ if(vals.includes(cur))el.value=cur}
+function filtered(){let q=$("fSearch").value.toLowerCase(),st=$("fStory").value,cl=$("fClass").value,mo=$("fMode").value,wh=$("fWhen").value,now=Date.now();
  return rows.filter(r=>{let age=now-new Date(r.created_at);
-  return (!q||(r.student_name||"").toLowerCase().includes(q))&&(!cl||r.class_code==cl)&&(!mo||r.mode==mo)&&
+  return (!q||(r.student_name||"").toLowerCase().includes(q))&&(!st||storyOf(r)==st)&&(!cl||r.class_code==cl)&&(!mo||r.mode==mo)&&
   (wh=="all"||(wh=="old7"?age>7*864e5:age<(+wh)*864e5))})}
-function renderTable(){let list=filtered();$("count").textContent=list.length+" submission(s)"+(mock?" · demo mode (this device only)":"");
+function renderStats(){let now=Date.now(),today=rows.filter(r=>now-new Date(r.created_at)<864e5).length,
+ rec=rows.filter(r=>r.recording_path).length,old=rows.filter(r=>now-new Date(r.created_at)>7*864e5).length,
+ avg=rows.length?Math.round(rows.reduce((s,r)=>s+(+r.xp||0),0)/rows.length):0,
+ classes=new Set(rows.map(r=>r.class_code).filter(Boolean)).size;
+ $("stats").innerHTML=[[rows.length,"Submissions"],[today,"Today"],[rec,"Voice recordings"],[avg,"Average XP"],[classes,"Classes"],[old,"Older than 7 days"]]
+ .map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}
+function render(){renderStats();let list=filtered();
+ $("count").textContent=list.length+" of "+rows.length+" submission(s) shown"+(mock?" · demo mode (this device only)":"");
+ $("empty").style.display=list.length?"none":"";
  $("rows").innerHTML=list.map(r=>{let a=r.answers||{};return `<tr>
- <td><b>${esc(r.student_name)}</b></td><td>${esc(r.class_code)}</td><td><span class="badge">${esc(r.mode)}</span></td><td>${r.xp??""}</td>
- <td class="hideM">${esc(a.plan||"")}${a.evidence?"<br><span class=small>"+esc(a.evidence)+"</span>":""}</td>
- <td>${r.recording_path?`<button class="secondary" onclick="playRec('${r.id}')">▶️ Hear</button>`:"—"}</td>
- <td>${new Date(r.created_at).toLocaleString()}</td>
- <td><button class="secondary" onclick="detail('${r.id}')">View</button></td></tr>`}).join("")||
- '<tr><td colspan="8">No submissions yet. Students press “Send to teacher” on their certificate.</td></tr>'}
+ <td><div class="who-cell"><img src="assets/boy.jpg" alt=""><b>${esc(r.student_name)}</b></div></td>
+ <td data-l="Story">${esc(storyTitle(storyOf(r)))}</td><td data-l="Class">${esc(r.class_code)}</td>
+ <td data-l="Level"><span class="pill level">${esc(r.mode)}</span></td><td data-l="XP"><b>${r.xp??""}</b></td>
+ <td data-l="Plan">${esc(a.plan||"—")}${a.evidence?`<br><span class="small">“${esc(a.evidence)}”</span>`:""}</td>
+ <td data-l="Recording">${r.recording_path?`<button class="secondary" onclick="playRec('${r.id}')">▶️ Hear</button>`:"—"}</td>
+ <td data-l="Submitted">${new Date(r.created_at).toLocaleString()}</td>
+ <td><button class="secondary" onclick="detail('${r.id}')">View</button></td></tr>`}).join("")}
 async function playRec(id){let r=rows.find(x=>x.id==id);if(!r||!r.recording_path)return;
- if(mock){alert("Demo mode: recording stays on the student device until Supabase is connected.");return}
+ if(mock){toast("Demo mode: the recording stays on the student device.");return}
  let {data,error}=await sb.storage.from("recordings").createSignedUrl(r.recording_path,300);
- if(error){alert("Could not load recording: "+error.message);return}
- detail(id,data.signedUrl)}
+ if(error){toast("Could not load recording: "+error.message);return}detail(id,data.signedUrl)}
 function detail(id,audioUrl){let r=rows.find(x=>x.id==id);if(!r)return;let a=r.answers||{};
+ document.querySelectorAll(".modal").forEach(m=>m.remove());
  let d=document.createElement("div");d.className="modal";
- d.innerHTML=`<div class="box"><h2>${esc(r.student_name)} · ${esc(r.class_code)}</h2>
- <p class="small">${esc(r.mode)} · ${r.xp} XP · ${new Date(r.created_at).toLocaleString()}</p>
- <p><b>Plan:</b> ${esc(a.plan||"—")}<br><b>Evidence:</b> ${esc(a.evidence||"—")}<br><b>Trade-off:</b> ${esc(a.trade_off||"—")}<br>
- <b>Hints used:</b> ${a.hints??0} · <b>Attempts:</b> ${esc(JSON.stringify(a.attempts||{}))}</p>
- <p><b>Report</b></p><pre>${esc(r.report||"(voice only)")}</pre>
- <p><b>Log</b></p><pre>${esc((a.log||[]).join("\n"))}</pre>
+ d.innerHTML=`<div class="box"><div class="who-cell"><img src="assets/boy.jpg" alt="" style="width:52px;height:52px">
+ <div><h2>${esc(r.student_name)}</h2><span class="small">${esc(storyTitle(storyOf(r)))} · ${esc(r.class_code)} · ${new Date(r.created_at).toLocaleString()}</span></div></div>
+ <div class="grid2">
+ <div class="kv"><b>Level</b>${esc(r.mode)}</div><div class="kv"><b>XP</b>${r.xp??"—"}</div>
+ <div class="kv"><b>Plan</b>${esc(a.plan||"—")}</div><div class="kv"><b>Trade-off</b>${esc(a.trade_off||"—")}</div>
+ <div class="kv"><b>Evidence</b>${esc(a.evidence||"—")}</div>
+ <div class="kv"><b>Hints · Attempts</b>${a.hints??0} hints · ${esc(JSON.stringify(a.attempts||{}))}</div></div>
+ <p><b>Student report</b></p><pre>${esc(r.report||"(voice only — hear the recording below)")}</pre>
+ ${r.recording_path&&!audioUrl?`<button class="secondary" onclick="playRec('${r.id}')">▶️ Hear recording</button><br><br>`:""}
  ${audioUrl?`<audio controls autoplay src="${audioUrl}" style="width:100%"></audio><br><br>`:""}
+ <details><summary><b>Mission log</b></summary><pre>${esc((a.log||[]).join("\n")||"—")}</pre></details><br>
  <button onclick="this.closest('.modal').remove()">Close</button></div>`;
  d.onclick=e=>{if(e.target==d)d.remove()};document.body.appendChild(d)}
 function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"'}
-function toCSV(list){let head=["student_name","class_code","mode","genre","xp","plan","evidence","trade_off","hints","attempts","report","recording_path","submitted_at"];
+function toCSV(list){let head=["student_name","story","class_code","mode","genre","xp","plan","evidence","trade_off","hints","attempts","report","recording_path","submitted_at"];
  let lines=[head.join(",")];
- for(let r of list){let a=r.answers||{};lines.push([r.student_name,r.class_code,r.mode,r.genre,r.xp,a.plan,a.evidence,a.trade_off,a.hints,JSON.stringify(a.attempts||{}),r.report,r.recording_path,r.created_at].map(csvCell).join(","))}
+ for(let r of list){let a=r.answers||{};lines.push([r.student_name,storyTitle(storyOf(r)),r.class_code,r.mode,r.genre,r.xp,a.plan,a.evidence,a.trade_off,a.hints,JSON.stringify(a.attempts||{}),r.report,r.recording_path,r.created_at].map(csvCell).join(","))}
  return lines.join("\r\n")}
-function exportCSV(list){if(!list.length){alert("Nothing to export.");return false}
+function exportCSV(list){if(!list.length){toast("Nothing to export.");return false}
  let a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob(["\ufeff"+toCSV(list)],{type:"text/csv;charset=utf-8"}));
- a.download="radio-reply-results-"+new Date().toISOString().slice(0,10)+".csv";a.click();return true}
+ a.download="interactive-reading-results-"+new Date().toISOString().slice(0,10)+".csv";a.click();
+ toast("CSV exported ⬇️");return true}
 async function deleteRows(list){
- if(mock){let ids=new Set(list.map(r=>r.id));
-  rows=rows.filter(r=>!ids.has(r.id));localStorage.setItem("radioReplySubmissions",JSON.stringify(rows));return}
+ if(mock){let ids=new Set(list.map(r=>r.id));rows=rows.filter(r=>!ids.has(r.id));
+  localStorage.setItem("radioReplySubmissions",JSON.stringify(rows));return}
  let paths=list.map(r=>r.recording_path).filter(Boolean);
  if(paths.length){let {error}=await sb.storage.from("recordings").remove(paths);if(error)throw error}
  let {error}=await sb.from("submissions").delete().in("id",list.map(r=>r.id));if(error)throw error;
  rows=rows.filter(r=>!list.some(x=>x.id==r.id))}
-async function exportThenDelete(){let list=filtered();
- if(!list.length){alert("Nothing filtered to export/delete.");return}
+async function exportThenDelete(list){
+ if(!list.length){toast("Nothing to export or delete.");return}
  if(!exportCSV(list))return;
  if(!confirm("CSV exported. Now permanently delete these "+list.length+" submission(s) AND their recordings to free space?"))return;
- try{await deleteRows(list);$("cleanStatus").textContent="✅ Exported, then deleted "+list.length+" submission(s) and their recordings.";renderTable()}
+ try{await deleteRows(list);$("cleanStatus").textContent="✅ Exported, then deleted "+list.length+" submission(s) and their recordings.";
+  toast("Exported, then deleted ✅");render();weeklyPrompt()}
  catch(e){$("cleanStatus").textContent="Delete failed: "+(e.message||e)}}
-function weeklyPrompt(){let old=rows.filter(r=>Date.now()-new Date(r.created_at)>7*864e5);
- if(old.length)$("cleanStatus").innerHTML="🗓️ "+old.length+" submission(s) are older than 7 days. Filter “Older than 7 days”, then <b>Export, then delete</b> — or let the scheduled weekly job do it automatically."}
+function oldRows(){return rows.filter(r=>Date.now()-new Date(r.created_at)>7*864e5)}
+function cleanupOld(){$("fWhen").value="old7";render();exportThenDelete(oldRows())}
+function weeklyPrompt(){let old=oldRows();$("weeklyBanner").classList.toggle("show",old.length>0);
+ if(old.length)$("weeklyText").textContent=old.length+" submission(s) are older than 7 days."}
 init();
 </script></body></html>
